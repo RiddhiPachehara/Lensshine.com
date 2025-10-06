@@ -96,7 +96,7 @@ const Header = () => {
 
 
         {/* Right Icons */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <Button 
             variant="ghost" 
             size="icon" 
@@ -152,6 +152,20 @@ const Header = () => {
             }`}
           />
         </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      <div className="md:hidden flex items-center justify-around gap-2 px-4 pb-3 text-sm">
+        {navItems.map((item, index) => (
+          <Link key={index} to={item.href} className="flex-1">
+            <Button 
+              variant="ghost" 
+              className="w-full text-foreground hover:text-brand-primary transition-colors text-xs"
+            >
+              {item.label}
+            </Button>
+          </Link>
+        ))}
       </div>
 
       {/* Navigation Tabs - Desktop */}
