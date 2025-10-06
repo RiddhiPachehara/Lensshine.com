@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 240 10% 3.9%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+
+    /* Lensshine Brand Colors */
+    --brand-primary: 200 100% 50%;
+    --brand-secondary: 290 100% 80%;
+    --brand-accent: 200 100% 65%;
+    --brand-dark: 240 10% 3.9%;
+    --brand-light: 0 0% 98%;
+
+    /* Sky-blue theme variants */
+    --sky-blue: 200 100% 50%;
+    --sky-blue-light: 200 100% 65%;
+    --sky-blue-dark: 200 100% 35%;
+    --neon-pink: 290 100% 60%;
+    --neon-purple: 270 100% 70%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-primary)), hsl(var(--sky-blue-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--brand-secondary)), hsl(var(--neon-pink)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-dark)), hsl(240 15% 8%));
+    --gradient-glow: radial-gradient(circle, hsl(var(--sky-blue) / 0.3), transparent 70%);
+
+    /* Shadows & Glows */
+    --shadow-sky: 0 0 20px hsl(var(--sky-blue) / 0.5);
+    --shadow-pink: 0 0 20px hsl(var(--neon-pink) / 0.5);
+    --shadow-elevated: 0 10px 25px -5px hsl(0 0% 0% / 0.3);
+    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+
+    /* Animation speeds */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-slow: all 0.6s ease-out;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Sky glow effects */
+  .sky-glow {
+    box-shadow: var(--shadow-sky);
+    border: 1px solid hsl(var(--sky-blue) / 0.3);
+  }
+
+  .neon-glow-pink {
+    box-shadow: var(--shadow-pink);
+    border: 1px solid hsl(var(--neon-pink) / 0.3);
+  }
+
+  /* Shock pulse effect for CTAs */
+  .shock-pulse {
+    animation: shock-pulse 2s infinite;
+  }
+
+  @keyframes shock-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 hsl(var(--sky-blue) / 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 10px hsl(var(--sky-blue) / 0); }
+  }
+
+  /* Moving marquee animations */
+  .marquee-left {
+    animation: marquee-left 30s linear infinite;
+  }
+
+  .marquee-right {
+    animation: marquee-right 30s linear infinite;
+  }
+
+  @keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @keyframes marquee-right {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Pause on hover */
+  .marquee-left:hover,
+  .marquee-right:hover {
+    animation-play-state: paused;
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: var(--gradient-hero);
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Product card hover effects */
+  .product-card {
+    transition: var(--transition-smooth);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elevated), var(--shadow-sky);
+    border-color: hsl(var(--sky-blue) / 0.5);
+  }
+
+  /* Button variants */
+  .btn-neon {
+    background: var(--gradient-primary);
+    color: hsl(var(--brand-dark));
+    border: none;
+    transition: var(--transition-bounce);
+    font-weight: 600;
+  }
+
+  .btn-neon:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sky);
+  }
+
+  .btn-ghost-neon {
+    background: transparent;
+    color: hsl(var(--sky-blue));
+    border: 1px solid hsl(var(--sky-blue) / 0.5);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-ghost-neon:hover {
+    background: hsl(var(--sky-blue) / 0.1);
+    box-shadow: var(--shadow-sky);
+  }
+
+  /* Scroll reveal animations */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+  }
+
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Video overlay effects */
+  .video-overlay {
+    background: linear-gradient(45deg, 
+      hsl(var(--brand-dark) / 0.3), 
+      hsl(var(--sky-blue) / 0.1)
+    );
+  }
+}
