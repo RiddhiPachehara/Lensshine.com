@@ -27,7 +27,8 @@ const Footer = () => {
   };
 
   const handleAdminLogin = async () => {
-    if (!credentials.username || !credentials.password) {
+    const rawUsername = credentials.username.trim();
+    if (!rawUsername || !credentials.password) {
       toast({
         title: "Error",
         description: "Please enter both username and password.",
@@ -48,8 +49,17 @@ const Footer = () => {
     setIsLoggingIn(true);
     
     try {
-      // Append @lensshine to username
-      const email = `${credentials.username.trim()}@lensshine`;
+      // Normalize admin username to expected email format without duplicating suffix
+      let email = rawUsername;
+      if (rawUsername.toLowerCase().endsWith('@lensshine')) {
+        email = rawUsername;
+      } else if (rawUsername.toLowerCase().endsWith('@lensshine.com')) {
+        email = rawUsername;
+      } else if (rawUsername.includes('@')) {
+        email = rawUsername;
+      } else {
+        email = `${rawUsername}@lensshine`;
+      }
       
       // Try to sign in with Supabase
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -58,7 +68,7 @@ const Footer = () => {
       });
 
       if (error) {
-        // If user doesn't exist, create them
+        // If user doesn't exist yet, attempt to sign up the admin user
         if (error.message.includes('Invalid login credentials')) {
           const { error: signUpError } = await supabase.auth.signUp({
             email,
@@ -66,7 +76,7 @@ const Footer = () => {
             options: {
               emailRedirectTo: `${window.location.origin}/admin`,
               data: {
-                full_name: credentials.username
+                full_name: rawUsername
               }
             }
           });
@@ -96,9 +106,21 @@ const Footer = () => {
       
     } catch (error: any) {
       console.error('Login error:', error);
+      const rawMsg = error?.message || '';
+      const isNetworkOrDnsError = 
+        rawMsg.includes('Failed to fetch') ||
+        rawMsg.includes('NetworkError') ||
+        rawMsg.includes('ERR_NAME_NOT_RESOLVED') ||
+        error?.name === 'AuthRetryableFetchError' ||
+        rawMsg.includes('fetch failed');
+
+      const userMessage = isNetworkOrDnsError
+        ? "Unable to reach Supabase backend service. Please check your network connection and verify that VITE_SUPABASE_URL in .env is configured with an active Supabase project."
+        : (rawMsg || "Failed to log in. Please try again.");
+
       toast({
         title: "Login Failed",
-        description: error.message || "Failed to log in. Please try again.",
+        description: userMessage,
         variant: "destructive"
       });
     } finally {
@@ -164,15 +186,15 @@ const Footer = () => {
             </motion.p>
           </motion.div>
 
-          {/* Links Grid - Responsive: 2 cols mobile/tablet (shop left, support right), 4 cols desktop */}
-          <div className="grid grid-cols-2 gap-6 mb-12 lg:grid-cols-4 lg:gap-8">
+          {/* Links Section - Centered on all screen sizes with balanced spacing */}
+          <div className="flex flex-row justify-center items-start gap-12 sm:gap-20 md:gap-32 lg:gap-40 mb-12 max-w-3xl mx-auto px-4">
             {/* Shop Column - Centered on all screens */}
             <motion.div
               initial="initial"
               whileInView="whileInView"
               viewport={{ once: true, margin: "-10px" }}
               variants={{ whileInView: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}
-              className="space-y-4 col-span-1 lg:col-span-1 text-center"
+              className="space-y-4 text-center min-w-[120px] sm:min-w-[140px]"
             >
               <h4 className="font-semibold text-foreground text-base sm:text-lg mb-3 glow-text cursor-pointer hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300 px-2 py-1 rounded inline-block">Shop</h4>
               <div className="space-y-2">
@@ -180,7 +202,7 @@ const Footer = () => {
                   href="/shop?category=eyeglasses"
                   variants={linkVariants}
                   whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max"
+                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
                 >
                   Eyeglasses
                 </motion.a>
@@ -188,7 +210,7 @@ const Footer = () => {
                   href="/shop?category=sunglasses"
                   variants={linkVariants}
                   whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max"
+                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
                 >
                   Sunglasses
                 </motion.a>
@@ -196,7 +218,7 @@ const Footer = () => {
                   href="/shop"
                   variants={linkVariants}
                   whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max"
+                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
                 >
                   Collections
                 </motion.a>
@@ -209,7 +231,7 @@ const Footer = () => {
               whileInView="whileInView"
               viewport={{ once: true, margin: "-10px" }}
               variants={{ whileInView: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}
-              className="space-y-4 col-span-1 lg:col-span-1 text-center"
+              className="space-y-4 text-center min-w-[120px] sm:min-w-[140px]"
             >
               <h4 className="font-semibold text-foreground text-base sm:text-lg mb-3 glow-text cursor-pointer hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300 px-2 py-1 rounded inline-block">Support</h4>
               <div className="space-y-2">
@@ -221,7 +243,7 @@ const Footer = () => {
                 >
                   <Button
                     variant="link"
-                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto"
+                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto text-sm sm:text-base"
                   >
                     <HelpCircle className="h-4 w-4" />
                     Help Center
@@ -231,7 +253,7 @@ const Footer = () => {
                   href="/returns" // Assume a returns page; adjust as needed
                   variants={linkVariants}
                   whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max"
+                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
                 >
                   Returns
                 </motion.a>
@@ -243,7 +265,7 @@ const Footer = () => {
                 >
                   <Button
                     variant="link"
-                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto"
+                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto text-sm sm:text-base"
                   >
                     <Send className="h-4 w-4" />
                     Contact Us
@@ -251,10 +273,6 @@ const Footer = () => {
                 </motion.div>
               </div>
             </motion.div>
-
-            {/* Empty columns for spacing on larger screens */}
-            <div className="hidden lg:block"></div>
-            <div className="hidden lg:block"></div>
           </div>
 
           {/* Social Icons - Centered, with animations and shining effect */}

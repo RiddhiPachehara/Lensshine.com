@@ -25,7 +25,7 @@ const Admin = () => {
   const checkAdminAuth = async () => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (user && user.email?.endsWith('@lensshine')) {
+      if (user && (user.email?.toLowerCase().endsWith('@lensshine') || user.email?.toLowerCase().endsWith('@lensshine.com'))) {
         // Check if user has admin profile
         const { data: profile } = await supabase
           .from('profiles')
