@@ -13,9 +13,13 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 
+import { useAuth } from '@/hooks/useAuth';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 const Header = () => {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { user, profile, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
   const navItems = [
@@ -23,6 +27,8 @@ const Header = () => {
     { label: '@699', href: '/shop?category=voyage' },
     { label: '💥 Bomb Frames', href: '/shop?category=eyejack' },
   ];
+
+  const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || '';
 
   return (
     <motion.header
@@ -58,6 +64,14 @@ const Header = () => {
                   {item.label}
                 </Link>
               ))}
+              {!user && (
+                <Button
+                  onClick={() => openAuthModal('signin')}
+                  className="btn-neon w-full mt-2"
+                >
+                  Sign In / Register
+                </Button>
+              )}
             </div>
           </SheetContent>
         </Sheet>
@@ -96,12 +110,13 @@ const Header = () => {
 
 
         {/* Right Icons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={toggleTheme}
             className="text-foreground hover:text-brand-primary"
+            aria-label="Toggle theme"
           >
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </Button>
@@ -110,22 +125,45 @@ const Header = () => {
             size="icon" 
             onClick={() => navigate('/account')}
             className="text-foreground hover:text-brand-primary"
+            aria-label="Wishlist"
           >
             <Heart className="h-4 w-4" />
           </Button>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => navigate('/account')}
-            className="text-foreground hover:text-brand-primary"
-          >
-            <User className="h-4 w-4" />
-          </Button>
+
+          {/* User Profile or Sign In Button */}
+          {user ? (
+            <button
+              type="button"
+              onClick={() => navigate('/account')}
+              className="flex items-center justify-center rounded-full p-0.5 hover:ring-2 hover:ring-brand-primary/50 transition-all"
+              title={`Account: ${displayName || user.email}`}
+            >
+              <Avatar className="h-7 w-7 sm:h-8 sm:w-8 border border-brand-primary/40">
+                <AvatarImage src={profile?.avatar_url || ''} alt={displayName} />
+                <AvatarFallback className="bg-brand-primary text-brand-dark text-xs font-bold">
+                  {(displayName || user.email || 'U').slice(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+            </button>
+          ) : (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={() => navigate('/account')}
+              className="text-foreground hover:text-brand-primary"
+              aria-label="Sign In"
+              title="Sign In to Account"
+            >
+              <User className="h-4 w-4" />
+            </Button>
+          )}
+
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={() => navigate('/cart')}
             className="text-foreground hover:text-brand-primary relative"
+            aria-label="Shopping cart"
           >
             <ShoppingCart className="h-4 w-4" />
             <span className="absolute -top-1 -right-1 bg-sky-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
