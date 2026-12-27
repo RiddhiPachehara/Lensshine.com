@@ -7,29 +7,32 @@ import { supabase } from '@/integrations/supabase/client';
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [banners, setBanners] = useState<any[]>([]);
-  
-  // Default slides fallback
+
+  // Default slides fallback (vintage-luxury palette)
   const defaultSlides = [
     {
       id: 1,
-      title: "AUDIO SMART GLASSES",
-      subtitle: "Experience the future of eyewear",
-      features: ["🔊 Audio integrated", "📱 Connectivity", "⚡ Smart features", "📺 Built-in display", "🔋 Long battery"],
-      bgColor: "from-teal-600 to-teal-800"
+      eyebrow: "Atelier Edition",
+      title: "Audio Smart Glasses",
+      subtitle: "Modern acoustic engineering wrapped in timeless silhouettes.",
+      features: ["Integrated Audio", "Wireless Connectivity", "Subtle Smart Controls", "All-Day Battery"],
+      bgColor: "from-[#251C16] via-[#3A2B20] to-[#1A1512]"
     },
     {
       id: 2,
-      title: "PREMIUM COLLECTION",
-      subtitle: "Discover luxury eyewear",
-      features: ["✨ Premium materials", "🎨 Exclusive designs", "💎 Luxury finish", "🏆 Award winning", "🌟 Limited edition"],
-      bgColor: "from-purple-600 to-purple-800"
+      eyebrow: "Heritage Collection",
+      title: "Signature Eyewear",
+      subtitle: "Hand-finished frames crafted for lasting comfort and poise.",
+      features: ["Premium Acetate", "Refined Hinges", "Balanced Weight", "Limited Runs"],
+      bgColor: "from-[#1F1A17] via-[#35291E] to-[#151210]"
     },
     {
       id: 3,
-      title: "PRESCRIPTION READY",
-      subtitle: "Your perfect vision awaits",
-      features: ["👁️ Custom prescription", "🔬 Advanced lenses", "📐 Perfect fit", "🛡️ UV protection", "💯 Quality assured"],
-      bgColor: "from-blue-600 to-blue-800"
+      eyebrow: "Optical Studio",
+      title: "Prescription Ready",
+      subtitle: "Tailored lenses engineered for effortless visual clarity.",
+      features: ["Custom Prescription", "Anti-Reflective Coat", "UV400 Shield", "Precision Fit"],
+      bgColor: "from-[#221E1B] via-[#3B3025] to-[#161311]"
     }
   ];
 
@@ -45,7 +48,7 @@ const Hero = () => {
         .eq('is_active', true)
         .order('position')
         .limit(3);
-      
+
       if (data && data.length > 0) {
         setBanners(data);
       }
@@ -56,18 +59,19 @@ const Hero = () => {
 
   const slides = banners.length > 0 ? banners.map((banner, index) => ({
     id: banner.id,
-    title: banner.title || defaultSlides[index]?.title || "LENSSHINE",
+    eyebrow: defaultSlides[index]?.eyebrow || "Lensshine Atelier",
+    title: banner.title || defaultSlides[index]?.title || "Lensshine",
     subtitle: banner.subtitle || defaultSlides[index]?.subtitle || "Perfect vision awaits",
     image_url: banner.image_url,
     link_url: banner.link_url,
-    features: defaultSlides[index]?.features || ["✨ Premium quality", "🎨 Stylish design", "💎 Luxury finish", "🏆 Award winning", "🌟 Limited edition"],
-    bgColor: defaultSlides[index]?.bgColor || "from-blue-600 to-blue-800"
+    features: defaultSlides[index]?.features || ["Premium Quality", "Refined Design", "Comfort Fit", "UV Protection"],
+    bgColor: defaultSlides[index]?.bgColor || "from-[#251C16] via-[#3A2B20] to-[#1A1512]"
   })) : defaultSlides;
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
   }, [slides.length]);
 
@@ -80,92 +84,82 @@ const Hero = () => {
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      className="relative h-screen overflow-hidden"
-    >
+    <section className="relative h-[74vh] min-h-[480px] max-h-[680px] w-full overflow-hidden bg-[#1A1512]">
       {/* Background Slider */}
       <div className="absolute inset-0">
         {slides.map((slide, index) => (
           <motion.div
             key={slide.id}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ 
+            initial={{ opacity: 0 }}
+            animate={{
               opacity: index === currentSlide ? 1 : 0,
-              scale: index === currentSlide ? 1 : 1.1 
+              scale: index === currentSlide ? 1 : 1.03,
             }}
-            transition={{ duration: 0.8 }}
-            className={`absolute inset-0 ${slide.image_url 
-              ? 'bg-cover bg-center' 
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className={`absolute inset-0 ${slide.image_url
+              ? 'bg-cover bg-center'
               : `bg-gradient-to-br ${slide.bgColor}`
             }`}
             style={slide.image_url ? { backgroundImage: `url(${slide.image_url})` } : {}}
           >
-            {slide.image_url && <div className="absolute inset-0 bg-black/40" />}
+            {/* Subtle vintage vignette for crisp legibility over photography */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/80 via-[#14100D]/35 to-[#14100D]/25" />
           </motion.div>
         ))}
       </div>
 
+      {/* Subtle brass inner frame border on larger screens */}
+      <div className="hidden sm:block absolute inset-4 md:inset-6 border border-[#C7A46B]/25 pointer-events-none z-10" />
+
       {/* Hero Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 text-center text-white">
+      <div className="relative z-20 flex flex-col items-center justify-center h-full px-6 text-center text-[#F6EFE2]">
         <motion.div
           key={currentSlide}
-          initial={{ y: 50, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-md mx-auto"
+          transition={{ duration: 0.6 }}
+          className="max-w-xl mx-auto"
         >
-          {/* Smart Glasses Visual */}
-          <div className="mb-8">
-            <motion.div
-              animate={{ rotateY: [0, 10, -10, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="w-32 h-16 mx-auto bg-black/30 rounded-xl border border-white/20 relative"
-            >
-              <div className="absolute inset-2 bg-gradient-to-r from-neon-green/20 to-neon-blue/20 rounded-lg" />
-              <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-neon-green rounded-full animate-pulse" />
-              <div className="absolute top-1/2 right-1/4 w-2 h-2 bg-neon-blue rounded-full animate-pulse" />
-            </motion.div>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="w-8 h-px bg-[#C7A46B]/70" />
+            <span className="text-[11px] uppercase tracking-[0.26em] text-[#D7BA85] font-medium">
+              {slides[currentSlide].eyebrow}
+            </span>
+            <span className="w-8 h-px bg-[#C7A46B]/70" />
           </div>
 
-          <h1 className="text-3xl font-bold mb-2">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.1] tracking-tight mb-4 text-[#FAF5EC]">
             {slides[currentSlide].title}
           </h1>
-          <p className="text-lg mb-6 text-white/80">
+
+          <p className="text-sm sm:text-base md:text-lg mb-7 text-[#E8DEC9]/90 font-light max-w-md mx-auto leading-relaxed">
             {slides[currentSlide].subtitle}
           </p>
 
-          {/* Features */}
-          <div className="grid grid-cols-2 gap-2 mb-8 text-xs">
+          {/* Subtle Feature Line */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-8 text-[11px] uppercase tracking-[0.14em] text-[#E8DEC9]/80">
             {slides[currentSlide].features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4 + index * 0.1 }}
-                className="bg-white/10 rounded-lg px-3 py-2 backdrop-blur-sm"
-              >
+              <span key={index} className="inline-flex items-center gap-2">
+                {index > 0 && <span className="w-1 h-1 rounded-full bg-[#C7A46B]/70" />}
                 {feature}
-              </motion.div>
+              </span>
             ))}
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col gap-3">
-            <Button 
-              className="btn-neon shock-pulse w-full"
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button
+              className="bg-[#C7A46B] hover:bg-[#D4B580] text-[#1C1611] border border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-semibold w-full sm:w-auto transition-colors"
               onClick={() => window.location.href = '/shop'}
             >
-              Shop Now
+              Shop Collection
             </Button>
-            <Button 
-              variant="outline" 
-              className="btn-ghost-neon w-full"
+            <Button
+              variant="outline"
+              className="bg-transparent hover:bg-[#F6EFE2]/10 text-[#FAF5EC] border border-[#FAF5EC]/50 hover:border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-medium w-full sm:w-auto transition-colors"
               onClick={() => window.location.href = '/shop'}
             >
-              Explore Collections
+              Explore Lookbook
             </Button>
           </div>
         </motion.div>
@@ -176,32 +170,37 @@ const Hero = () => {
         variant="ghost"
         size="icon"
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/10"
+        className="hidden sm:flex absolute left-6 md:left-9 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
+        aria-label="Previous slide"
       >
-        <ChevronLeft className="h-6 w-6" />
+        <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
       </Button>
       <Button
         variant="ghost"
         size="icon"
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/10"
+        className="hidden sm:flex absolute right-6 md:right-9 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
+        aria-label="Next slide"
       >
-        <ChevronRight className="h-6 w-6" />
+        <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
       </Button>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2">
+      <div className="absolute bottom-6 sm:bottom-9 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-2 h-2 rounded-full transition-all ${
-              index === currentSlide ? 'bg-white' : 'bg-white/30'
+            aria-label={`Go to slide ${index + 1}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              index === currentSlide
+                ? 'w-7 bg-[#C7A46B]'
+                : 'w-1.5 bg-[#F6EFE2]/45 hover:bg-[#F6EFE2]/75'
             }`}
           />
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 };
 

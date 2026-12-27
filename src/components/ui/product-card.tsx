@@ -23,7 +23,7 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' }) => {
   const navigate = useNavigate();
-  const discount = product.originalPrice 
+  const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
 
@@ -34,70 +34,73 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
   if (viewMode === 'list') {
     return (
       <motion.div
-        whileHover={{ scale: 1.02 }}
-        className="bg-card rounded-2xl p-4 border border-border product-card cursor-pointer"
+        whileHover={{ y: -2 }}
+        className="rounded-md p-4 product-card cursor-pointer"
         onClick={handleProductClick}
       >
         <div className="flex gap-4">
-          {/* Product Image */}
-          <div className="w-24 h-24 rounded-xl flex-shrink-0 relative overflow-hidden bg-muted">
-            <img 
-              src={product.image} 
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-sm flex-shrink-0 relative overflow-hidden bg-secondary">
+            <img
+              src={product.image}
               alt={product.name}
               className="w-full h-full object-cover"
             />
             {discount > 0 && (
-              <Badge className="absolute -top-2 -right-2 bg-red-500 text-white text-xs">
+              <Badge className="absolute top-1.5 left-1.5 bg-[#1C1611]/90 text-[#FAF5EC] border border-[#C7A46B]/40 text-[10px] tracking-wider rounded-sm px-1.5 py-0.5 hover:bg-[#1C1611]">
                 {discount}% OFF
               </Badge>
             )}
           </div>
-          
-          {/* Product Info */}
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-foreground truncate mb-1">
-              {product.name}
-            </h3>
-            
-            {/* Rating */}
-            <div className="flex items-center gap-1 mb-2">
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3 w-3 ${
-                      i < Math.floor(product.rating)
-                        ? 'text-yellow-400 fill-current'
-                        : 'text-gray-400'
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="text-xs text-muted-foreground">
-                ({product.reviews})
-              </span>
-            </div>
-            
-            {/* Price */}
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-lg font-bold text-brand-primary">
-                ${product.price}
-              </span>
-              {product.originalPrice && (
-                <span className="text-sm text-muted-foreground line-through">
-                  ${product.originalPrice}
+
+          <div className="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <h3 className="font-serif text-lg font-medium text-foreground truncate mb-1">
+                {product.name}
+              </h3>
+
+              <div className="flex items-center gap-1 mb-2">
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-3 w-3 ${
+                        i < Math.floor(product.rating)
+                          ? 'text-primary fill-current'
+                          : 'text-border'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] text-muted-foreground tabular-nums">
+                  ({product.reviews})
                 </span>
-              )}
+              </div>
+
+              <div className="flex items-baseline gap-2 mb-3">
+                <span className="text-lg font-semibold text-foreground tabular-nums">
+                  ${product.price}
+                </span>
+                {product.originalPrice && (
+                  <span className="text-xs text-muted-foreground line-through tabular-nums">
+                    ${product.originalPrice}
+                  </span>
+                )}
+              </div>
             </div>
-            
-            {/* Actions */}
+
             <div className="flex gap-2">
-              <Button size="sm" className="btn-neon flex-1">
-                <ShoppingCart className="h-3 w-3 mr-1" />
-                Add to Cart
+              <Button size="sm" className="btn-neon flex-1 h-8 rounded-sm text-[11px] uppercase tracking-[0.12em]">
+                <ShoppingCart className="h-3 w-3 mr-1.5" />
+                Add to Bag
               </Button>
-              <Button variant="outline" size="icon" className="btn-ghost-neon h-8 w-8">
-                <Heart className="h-3 w-3" />
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={(e) => e.stopPropagation()}
+                className="btn-ghost-neon h-8 w-8 rounded-sm"
+                aria-label="Add to wishlist"
+              >
+                <Heart className="h-3.5 w-3.5" strokeWidth={1.6} />
               </Button>
             </div>
           </div>
@@ -108,78 +111,72 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
 
   return (
     <motion.div
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="bg-card rounded-2xl overflow-hidden border border-border product-card cursor-pointer"
+      whileHover={{ y: -3 }}
+      className="group rounded-md overflow-hidden product-card cursor-pointer flex flex-col"
       onClick={handleProductClick}
     >
-      {/* Product Image */}
-      <div className="aspect-square relative overflow-hidden bg-muted">
-        <img 
-          src={product.image} 
+      <div className="aspect-[4/4] relative overflow-hidden bg-secondary">
+        <img
+          src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        {/* Discount Badge */}
+
         {discount > 0 && (
-          <Badge className="absolute top-3 left-3 bg-red-500 text-white z-10">
+          <Badge className="absolute top-2.5 left-2.5 bg-[#1C1611]/90 text-[#FAF5EC] border border-[#C7A46B]/40 text-[10px] tracking-[0.12em] uppercase rounded-sm px-2 py-0.5 z-10 hover:bg-[#1C1611]">
             {discount}% OFF
           </Badge>
         )}
-        
-        {/* Wishlist Button */}
+
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-3 right-3 bg-black/20 hover:bg-black/40 text-white z-10"
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-[#FAF5EC]/85 hover:bg-[#FAF5EC] text-[#281C15] z-10"
+          aria-label="Add to wishlist"
         >
-          <Heart className="h-4 w-4" />
+          <Heart className="h-3.5 w-3.5" strokeWidth={1.6} />
         </Button>
-        
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        
-        {/* Quick Action Button */}
-        <div className="absolute bottom-3 left-3 right-3">
-          <Button size="sm" className="w-full btn-neon">
-            <ShoppingCart className="h-3 w-3 mr-2" />
+
+        <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-[#16110D]/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+          <Button size="sm" className="w-full btn-neon h-8 rounded-sm text-[11px] uppercase tracking-[0.12em]">
+            <ShoppingCart className="h-3 w-3 mr-1.5" />
             Quick Add
           </Button>
         </div>
       </div>
-      
-      {/* Product Info */}
-      <div className="p-4">
-        <h3 className="font-semibold text-foreground truncate mb-2">
-          {product.name}
-        </h3>
-        
-        {/* Rating */}
-        <div className="flex items-center gap-1 mb-3">
-          <div className="flex">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={`h-3 w-3 ${
-                  i < Math.floor(product.rating)
-                    ? 'text-yellow-400 fill-current'
-                    : 'text-gray-400'
-                }`}
-              />
-            ))}
+
+      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="font-serif text-base sm:text-lg font-medium text-foreground truncate mb-1">
+            {product.name}
+          </h3>
+
+          <div className="flex items-center gap-1 mb-2.5">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className={`h-3 w-3 ${
+                    i < Math.floor(product.rating)
+                      ? 'text-primary fill-current'
+                      : 'text-border'
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="text-[11px] text-muted-foreground tabular-nums">
+              ({product.reviews})
+            </span>
           </div>
-          <span className="text-xs text-muted-foreground">
-            ({product.reviews})
-          </span>
         </div>
-        
-        {/* Price */}
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold text-brand-primary">
+
+        <div className="flex items-baseline gap-2">
+          <span className="text-base sm:text-lg font-semibold text-foreground tabular-nums">
             ${product.price}
           </span>
           {product.originalPrice && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-xs text-muted-foreground line-through tabular-nums">
               ${product.originalPrice}
             </span>
           )}

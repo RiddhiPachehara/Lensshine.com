@@ -222,7 +222,7 @@ const SelectLensesModal = ({ isOpen, onClose, productId }: SelectLensesModalProp
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="bg-background rounded-3xl w-full max-w-md max-h-[90vh] overflow-hidden shadow-2xl"
+            className="bg-card border border-border rounded-lg w-full max-w-md max-h-[90vh] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -238,7 +238,7 @@ const SelectLensesModal = ({ isOpen, onClose, productId }: SelectLensesModalProp
                     <ChevronLeft className="h-4 w-4" />
                   </Button>
                 )}
-                <h2 className="text-xl font-bold text-foreground">
+                <h2 className="font-serif text-2xl font-medium text-foreground">
                   Select Lenses
                 </h2>
               </div>
@@ -476,7 +476,7 @@ const SelectLensesModal = ({ isOpen, onClose, productId }: SelectLensesModalProp
 
                     {/* Prescription Input Modal Overlay */}
                     {showPrescriptionModal && (
-                      <div className="absolute inset-0 bg-background rounded-3xl p-6 overflow-y-auto">
+                      <div className="absolute inset-0 bg-card rounded-lg p-6 overflow-y-auto">
                         <div className="space-y-4">
                           <div className="flex items-center justify-between mb-4">
                             <h4 className="font-semibold text-foreground">
@@ -635,7 +635,7 @@ const SelectLensesModal = ({ isOpen, onClose, productId }: SelectLensesModalProp
                     {/* Finish Button */}
                     <Button
                       onClick={handleFinish}
-                      className="w-full btn-neon mt-6"
+                      className="w-full btn-neon mt-6 h-11 rounded-sm text-xs uppercase tracking-[0.16em]"
                       disabled={!selections.powerStrength || !selections.prescription}
                     >
                       Add to Cart

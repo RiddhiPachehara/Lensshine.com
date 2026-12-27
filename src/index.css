@@ -2,126 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Lensshine – Vintage Luxury Eyewear Design System
+   All colors defined in HSL for seamless light & dark theme switching. */
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    /* Warm Ivory / Cream Light Palette */
+    --background: 39 44% 96%;          /* #FAF5EC warm ivory */
+    --foreground: 22 31% 12%;          /* #281C15 deep espresso */
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --card: 39 40% 99%;                /* #FEFCF8 soft porcelain */
+    --card-foreground: 22 31% 12%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 39 40% 99%;
+    --popover-foreground: 22 31% 12%;
 
-    --primary: 142 71% 45%;
-    --primary-foreground: 240 10% 3.9%;
+    --primary: 37 46% 38%;             /* #8E6A34 antique gold / brass */
+    --primary-foreground: 39 44% 97%;  /* warm ivory */
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 37 36% 91%;           /* #F1E9DA soft beige */
+    --secondary-foreground: 22 31% 14%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 37 30% 92%;               /* #F2ECE0 soft linen */
+    --muted-foreground: 25 14% 38%;    /* #6F5E53 warm umber */
 
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 38 42% 86%;              /* #E8DCC5 muted champagne */
+    --accent-foreground: 22 31% 14%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 4 58% 43%;          /* muted vintage crimson */
+    --destructive-foreground: 39 44% 97%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 142 71% 45%;
+    --border: 37 26% 84%;              /* #E2D9C9 fine warm hairline */
+    --input: 37 26% 82%;
+    --ring: 37 46% 38%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Lensshine Brand Colors */
-    --brand-primary: 200 100% 50%;
-    --brand-secondary: 290 100% 80%;
-    --brand-accent: 200 100% 65%;
-    --brand-dark: 240 10% 3.9%;
-    --brand-light: 0 0% 98%;
+    /* Lensshine Brand Tokens (preserved names for compatibility) */
+    --brand-primary: 37 46% 38%;       /* antique gold / muted brass */
+    --brand-secondary: 38 42% 86%;     /* muted champagne */
+    --brand-accent: 37 48% 48%;        /* burnished brass */
+    --brand-dark: 22 31% 12%;          /* deep espresso */
+    --brand-light: 39 44% 96%;         /* warm ivory */
 
-    /* Sky-blue theme variants */
-    --sky-blue: 200 100% 50%;
-    --sky-blue-light: 200 100% 65%;
-    --sky-blue-dark: 200 100% 35%;
-    --neon-pink: 290 100% 60%;
-    --neon-purple: 270 100% 70%;
+    /* Legacy compatibility mapped to vintage brass palette */
+    --sky-blue: 37 46% 38%;
+    --sky-blue-light: 38 48% 52%;
+    --sky-blue-dark: 34 45% 28%;
+    --neon-pink: 20 35% 52%;
+    --neon-purple: 32 30% 42%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-primary)), hsl(var(--sky-blue-light)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--brand-secondary)), hsl(var(--neon-pink)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-dark)), hsl(240 15% 8%));
-    --gradient-glow: radial-gradient(circle, hsl(var(--sky-blue) / 0.3), transparent 70%);
+    /* Surfaces & Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(37 46% 36%), hsl(38 44% 46%));
+    --gradient-secondary: linear-gradient(135deg, hsl(38 42% 86%), hsl(37 32% 92%));
+    --gradient-hero: linear-gradient(135deg, hsl(24 24% 10%), hsl(28 22% 16%));
+    --gradient-glow: radial-gradient(circle, hsl(var(--brand-primary) / 0.14), transparent 70%);
 
-    /* Shadows & Glows */
-    --shadow-sky: 0 0 20px hsl(var(--sky-blue) / 0.5);
-    --shadow-pink: 0 0 20px hsl(var(--neon-pink) / 0.5);
-    --shadow-elevated: 0 10px 25px -5px hsl(0 0% 0% / 0.3);
-    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    /* Refined Shadows */
+    --shadow-sky: 0 8px 24px -8px hsl(22 31% 12% / 0.18);
+    --shadow-pink: 0 8px 24px -8px hsl(37 46% 38% / 0.16);
+    --shadow-elevated: 0 12px 30px -12px hsl(22 31% 12% / 0.14);
+    --shadow-soft: 0 2px 10px -2px hsl(22 31% 12% / 0.06);
 
-    /* Animation speeds */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --transition-slow: all 0.6s ease-out;
+    /* Transitions */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s ease-out;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 39 40% 98%;
+    --sidebar-foreground: 22 31% 16%;
+    --sidebar-primary: 37 46% 38%;
+    --sidebar-primary-foreground: 39 44% 97%;
+    --sidebar-accent: 37 30% 92%;
+    --sidebar-accent-foreground: 22 31% 14%;
+    --sidebar-border: 37 26% 84%;
+    --sidebar-ring: 37 46% 38%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Rich Charcoal / Espresso Dark Palette */
+    --background: 28 11% 8%;           /* #161412 rich charcoal */
+    --foreground: 38 36% 92%;          /* #F3ECE0 warm ivory */
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 28 11% 11%;                /* #1F1C19 deep espresso charcoal */
+    --card-foreground: 38 36% 92%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 28 11% 11%;
+    --popover-foreground: 38 36% 92%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 39 44% 60%;             /* #C7A46B muted antique gold */
+    --primary-foreground: 24 22% 10%;  /* deep espresso */
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 28 12% 16%;           /* #2E2924 dark warm slate */
+    --secondary-foreground: 38 36% 90%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 28 11% 15%;               /* #2A2521 */
+    --muted-foreground: 35 16% 64%;    /* #B2A594 champagne taupe */
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 30 14% 19%;              /* #362F28 muted bronze tint */
+    --accent-foreground: 38 36% 92%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 56% 52%;
+    --destructive-foreground: 38 36% 95%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 30 12% 20%;              /* #39322C warm bronze hairline */
+    --input: 30 12% 22%;
+    --ring: 39 44% 60%;
+
+    /* Brand overrides for dark contrast */
+    --brand-primary: 39 44% 60%;       /* antique gold */
+    --brand-secondary: 30 14% 19%;     /* deep champagne tint */
+    --brand-accent: 39 48% 68%;        /* warm brass highlight */
+    --brand-dark: 24 22% 10%;
+    --brand-light: 38 36% 92%;
+
+    --sky-blue: 39 44% 60%;
+    --sky-blue-light: 39 48% 70%;
+    --sky-blue-dark: 37 40% 42%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(39 44% 58%), hsl(39 46% 66%));
+    --gradient-hero: linear-gradient(135deg, hsl(28 14% 7%), hsl(26 16% 12%));
+
+    --shadow-sky: 0 8px 24px -8px hsl(0 0% 0% / 0.45);
+    --shadow-elevated: 0 14px 34px -12px hsl(0 0% 0% / 0.55);
+    --shadow-soft: 0 2px 10px -2px hsl(0 0% 0% / 0.35);
+
+    --sidebar-background: 28 11% 10%;
+    --sidebar-foreground: 38 36% 90%;
+    --sidebar-primary: 39 44% 60%;
+    --sidebar-primary-foreground: 24 22% 10%;
+    --sidebar-accent: 28 11% 16%;
+    --sidebar-accent-foreground: 38 36% 92%;
+    --sidebar-border: 30 12% 20%;
+    --sidebar-ring: 39 44% 60%;
   }
 }
 
@@ -130,113 +143,176 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
   }
 }
 
 @layer components {
-  /* Sky glow effects */
+  /* Subtle vintage borders & accents (legacy class names preserved) */
   .sky-glow {
-    box-shadow: var(--shadow-sky);
-    border: 1px solid hsl(var(--sky-blue) / 0.3);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid hsl(var(--brand-primary) / 0.35);
   }
 
   .neon-glow-pink {
-    box-shadow: var(--shadow-pink);
-    border: 1px solid hsl(var(--neon-pink) / 0.3);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid hsl(var(--brand-primary) / 0.3);
   }
 
-  /* Shock pulse effect for CTAs */
+  /* Calm luxury CTAs — replaces flashy infinite pulse */
   .shock-pulse {
-    animation: shock-pulse 2s infinite;
+    animation: none;
   }
 
-  @keyframes shock-pulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 hsl(var(--sky-blue) / 0.7); }
-    50% { transform: scale(1.05); box-shadow: 0 0 0 10px hsl(var(--sky-blue) / 0); }
+  /* Editorial hairline divider */
+  .vintage-divider {
+    @apply flex items-center justify-center gap-3;
   }
 
-  /* Moving marquee animations */
+  .vintage-divider::before,
+  .vintage-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 72px;
+    background: hsl(var(--brand-primary) / 0.45);
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-sans uppercase tracking-[0.22em] text-brand-primary font-medium;
+  }
+
+  /* Smooth marquee animations */
   .marquee-left {
-    animation: marquee-left 30s linear infinite;
+    animation: marquee-left 36s linear infinite;
   }
 
   .marquee-right {
-    animation: marquee-right 30s linear infinite;
+    animation: marquee-right 36s linear infinite;
   }
 
   @keyframes marquee-left {
     0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    100% { transform: translateX(-50%); }
   }
 
   @keyframes marquee-right {
-    0% { transform: translateX(-100%); }
+    0% { transform: translateX(-50%); }
     100% { transform: translateX(0); }
   }
 
-  /* Pause on hover */
   .marquee-left:hover,
   .marquee-right:hover {
     animation-play-state: paused;
   }
 
+  /* Seamless luxury announcement ticker */
+  .announcement-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: announcement-scroll 34s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes announcement-scroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @media (hover: hover) {
+    .announcement-ticker:hover .announcement-ticker-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-ticker-track {
+      animation: none;
+    }
+  }
+
   /* Hero gradient background */
   .hero-gradient {
     background: var(--gradient-hero);
-    background-size: 200% 200%;
-    animation: gradient-shift 8s ease infinite;
   }
 
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  /* Product card hover effects */
+  /* Luxury product card */
   .product-card {
     transition: var(--transition-smooth);
     border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--card));
   }
 
   .product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-elevated), var(--shadow-sky);
-    border-color: hsl(var(--sky-blue) / 0.5);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+    border-color: hsl(var(--brand-primary) / 0.55);
   }
 
-  /* Button variants */
+  /* Primary vintage brass / espresso button */
   .btn-neon {
-    background: var(--gradient-primary);
-    color: hsl(var(--brand-dark));
-    border: none;
-    transition: var(--transition-bounce);
-    font-weight: 600;
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 1px solid hsl(var(--primary));
+    transition: var(--transition-smooth);
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
   .btn-neon:hover {
-    transform: scale(1.05);
-    box-shadow: var(--shadow-sky);
+    background-color: hsl(var(--brand-accent));
+    border-color: hsl(var(--brand-accent));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-soft);
   }
 
+  .dark .btn-neon:hover {
+    background-color: hsl(var(--brand-accent));
+    border-color: hsl(var(--brand-accent));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Refined outline button */
   .btn-ghost-neon {
     background: transparent;
-    color: hsl(var(--sky-blue));
-    border: 1px solid hsl(var(--sky-blue) / 0.5);
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--brand-primary) / 0.5);
     transition: var(--transition-smooth);
+    letter-spacing: 0.04em;
+    font-weight: 500;
   }
 
   .btn-ghost-neon:hover {
-    background: hsl(var(--sky-blue) / 0.1);
-    box-shadow: var(--shadow-sky);
+    background: hsl(var(--brand-primary) / 0.09);
+    border-color: hsl(var(--brand-primary));
+    color: hsl(var(--brand-primary));
+  }
+
+  /* Hide scrollbars cleanly for horizontal carousels */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 
   /* Scroll reveal animations */
   .fade-in-up {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease-out;
+    transform: translateY(20px);
+    transition: all 0.5s ease-out;
   }
 
   .fade-in-up.visible {
@@ -244,11 +320,12 @@ All colors MUST be HSL.
     transform: translateY(0);
   }
 
-  /* Video overlay effects */
+  /* Subtle editorial overlay */
   .video-overlay {
-    background: linear-gradient(45deg, 
-      hsl(var(--brand-dark) / 0.3), 
-      hsl(var(--sky-blue) / 0.1)
+    background: linear-gradient(
+      180deg,
+      hsl(22 31% 10% / 0.15),
+      hsl(22 31% 10% / 0.55)
     );
   }
 }

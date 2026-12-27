@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Instagram, Facebook, Send, HelpCircle, X } from 'lucide-react';
+import { MessageCircle, Instagram, Facebook, Send, HelpCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Footer = () => {
   const { toast } = useToast();
@@ -47,7 +47,7 @@ const Footer = () => {
     }
 
     setIsLoggingIn(true);
-    
+
     try {
       // Normalize admin username to expected email format without duplicating suffix
       let email = rawUsername;
@@ -60,7 +60,7 @@ const Footer = () => {
       } else {
         email = `${rawUsername}@lensshine`;
       }
-      
+
       // Try to sign in with Supabase
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -103,11 +103,11 @@ const Footer = () => {
       setShowAdminLogin(false);
       setCredentials({ username: '', password: '' });
       navigate('/admin');
-      
+
     } catch (error: any) {
       console.error('Login error:', error);
       const rawMsg = error?.message || '';
-      const isNetworkOrDnsError = 
+      const isNetworkOrDnsError =
         rawMsg.includes('Failed to fetch') ||
         rawMsg.includes('NetworkError') ||
         rawMsg.includes('ERR_NAME_NOT_RESOLVED') ||
@@ -127,271 +127,207 @@ const Footer = () => {
       setIsLoggingIn(false);
     }
   };
-  
-  // Link animations
-  const linkVariants = {
-    initial: { opacity: 0, y: 10 },
-    hover: { y: -2, scale: 1.05 },
-    whileInView: { opacity: 1, y: 0, transition: { duration: 0.3 } }
-  };
-
-  // Modal animations
-  const modalVariants = {
-    initial: { scale: 0.9, opacity: 0 },
-    animate: { scale: 1, opacity: 1 },
-    exit: { scale: 0.9, opacity: 0 }
-  };
 
   return (
     <>
-      <motion.footer
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, margin: "-10px" }}
-        className="bg-card border-t border-border mt-16 relative overflow-hidden"
-      >
-        {/* Blue Glow Background Effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-blue-600/5 blur-3xl -z-10 animate-pulse"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Logo Section - Full width, responsive */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true, margin: "-10px" }}
-            className="text-center mb-8 lg:mb-12"
+      <footer className="bg-secondary/50 border-t border-border mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          {/* Top Brand Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mb-10 sm:mb-12"
           >
-            {/* Light Mode Logo */}
             <img
-              src="/Logo Img2.png" // Replace with your light mode logo path
-              alt="Lensshine Logo Light"
-              className="mx-auto w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 mb-4 object-contain dark:hidden hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-shadow duration-300"
+              src="/images/favicon.png"
+              alt="Lensshine Logo"
+              className="mx-auto h-9 sm:h-11 w-auto max-w-full mb-4 object-contain dark:invert"
             />
-            {/* Dark Mode Logo */}
-            <img
-              src="\apple-touch-icon.png" // Replace with your dark mode logo path
-              alt="Lensshine Logo Dark"
-              className="mx-auto w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 mb-4 object-contain hidden dark:block hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-shadow duration-300"
-            />
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              viewport={{ once: true, margin: "-10px" }}
-              className="text-muted-foreground text-sm sm:text-base mt-2 max-w-md mx-auto"
-            >
-              Perfect vision and style for everyone
-            </motion.p>
+            <p className="text-muted-foreground text-sm font-serif italic max-w-md mx-auto">
+              Timeless eyewear crafted for clarity, character, and everyday poise.
+            </p>
+            <div className="vintage-divider mt-5 max-w-[180px] mx-auto">
+              <span className="w-1.5 h-1.5 rotate-45 bg-primary/60 inline-block" />
+            </div>
           </motion.div>
 
-          {/* Links Section - Centered on all screen sizes with balanced spacing */}
-          <div className="flex flex-row justify-center items-start gap-12 sm:gap-20 md:gap-32 lg:gap-40 mb-12 max-w-3xl mx-auto px-4">
-            {/* Shop Column - Centered on all screens */}
-            <motion.div
-              initial="initial"
-              whileInView="whileInView"
-              viewport={{ once: true, margin: "-10px" }}
-              variants={{ whileInView: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}
-              className="space-y-4 text-center min-w-[120px] sm:min-w-[140px]"
-            >
-              <h4 className="font-semibold text-foreground text-base sm:text-lg mb-3 glow-text cursor-pointer hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300 px-2 py-1 rounded inline-block">Shop</h4>
-              <div className="space-y-2">
-                <motion.a 
-                  href="/shop?category=eyeglasses"
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
+          {/* Navigation Columns */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-12 max-w-3xl mx-auto mb-10 text-center sm:text-left">
+            <div className="space-y-3">
+              <h4 className="font-sans text-[11px] uppercase tracking-[0.22em] text-primary font-semibold">
+                Shop
+              </h4>
+              <div className="space-y-2 text-sm">
+                <Link
+                  to="/shop?category=eyeglasses"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
                 >
                   Eyeglasses
-                </motion.a>
-                <motion.a 
-                  href="/shop?category=sunglasses"
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
+                </Link>
+                <Link
+                  to="/shop?category=sunglasses"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
                 >
                   Sunglasses
-                </motion.a>
-                <motion.a 
-                  href="/shop"
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
+                </Link>
+                <Link
+                  to="/shop"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
                 >
-                  Collections
-                </motion.a>
+                  All Collections
+                </Link>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Support Column - Centered on all screens */}
-            <motion.div
-              initial="initial"
-              whileInView="whileInView"
-              viewport={{ once: true, margin: "-10px" }}
-              variants={{ whileInView: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}
-              className="space-y-4 text-center min-w-[120px] sm:min-w-[140px]"
-            >
-              <h4 className="font-semibold text-foreground text-base sm:text-lg mb-3 glow-text cursor-pointer hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300 px-2 py-1 rounded inline-block">Support</h4>
-              <div className="space-y-2">
-                <motion.div
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block mx-auto max-w-max"
+            <div className="space-y-3">
+              <h4 className="font-sans text-[11px] uppercase tracking-[0.22em] text-primary font-semibold">
+                Support
+              </h4>
+              <div className="space-y-2 text-sm flex flex-col items-center sm:items-start">
+                <button
+                  type="button"
                   onClick={() => setShowHelpForm(true)}
+                  className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-primary transition-colors"
                 >
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto text-sm sm:text-base"
-                  >
-                    <HelpCircle className="h-4 w-4" />
-                    Help Center
-                  </Button>
-                </motion.div>
-                <motion.a 
-                  href="/returns" // Assume a returns page; adjust as needed
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block text-muted-foreground hover:text-brand-primary transition-all duration-300 text-center hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] px-2 py-1 rounded mx-auto max-w-max text-sm sm:text-base"
+                  <HelpCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  Help Center
+                </button>
+                <a
+                  href="/returns"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
                 >
                   Returns
-                </motion.a>
-                <motion.div
-                  variants={linkVariants}
-                  whileHover="hover"
-                  className="block mx-auto max-w-max"
+                </a>
+                <button
+                  type="button"
                   onClick={() => setShowContactForm(true)}
+                  className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-primary transition-colors"
                 >
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto text-muted-foreground hover:text-brand-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] text-center flex items-center gap-2 justify-center mx-auto text-sm sm:text-base"
-                  >
-                    <Send className="h-4 w-4" />
-                    Contact Us
-                  </Button>
-                </motion.div>
+                  <Send className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  Contact Us
+                </button>
               </div>
-            </motion.div>
+            </div>
+
+            <div className="space-y-3 col-span-2 sm:col-span-1">
+              <h4 className="font-sans text-[11px] uppercase tracking-[0.22em] text-primary font-semibold">
+                Services
+              </h4>
+              <div className="space-y-2 text-sm">
+                <Link
+                  to="/prescription-upload"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
+                >
+                  Upload Prescription
+                </Link>
+                <Link
+                  to="/account"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
+                >
+                  My Account
+                </Link>
+                <Link
+                  to="/cart"
+                  className="block text-foreground/80 hover:text-primary transition-colors"
+                >
+                  Shopping Bag
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Social Icons - Centered, with animations and shining effect */}
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            viewport={{ once: true, margin: "-10px" }}
-            className="flex justify-center gap-4 sm:gap-6 mb-8 flex-wrap"
-          >
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="group relative overflow-hidden"
+          {/* Social Links */}
+          <div className="flex justify-center gap-3 mb-8">
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-10 w-10 rounded-full border-border bg-card text-foreground/80 hover:text-primary hover:border-primary/60 transition-colors"
+              onClick={() => window.open('https://wa.me/1234567890', '_blank')}
+              aria-label="WhatsApp"
             >
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-12 w-12 text-muted-foreground hover:text-brand-primary hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] transition-all duration-300 bg-card/50 group-hover:bg-green-500/20 rounded-xl relative"
-                onClick={() => window.open('https://wa.me/1234567890', '_blank')}
-              >
-                <MessageCircle className="h-5 w-5 relative z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
-              </Button>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: -5 }}
-              className="group relative overflow-hidden"
+              <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-10 w-10 rounded-full border-border bg-card text-foreground/80 hover:text-primary hover:border-primary/60 transition-colors"
+              onClick={() => window.open('https://facebook.com/lensshine', '_blank')}
+              aria-label="Facebook"
             >
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-12 w-12 text-muted-foreground hover:text-brand-primary hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] transition-all duration-300 bg-card/50 group-hover:bg-blue-500/20 rounded-xl relative"
-                onClick={() => window.open('https://facebook.com/lensshine', '_blank')}
-              >
-                <Facebook className="h-5 w-5 relative z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
-              </Button>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="group relative overflow-hidden"
+              <Facebook className="h-4 w-4" strokeWidth={1.6} />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-10 w-10 rounded-full border-border bg-card text-foreground/80 hover:text-primary hover:border-primary/60 transition-colors"
+              onClick={() => window.open('https://www.instagram.com/lensshine?igsh=cXYxbHg3Mms5dXZs', '_blank')}
+              aria-label="Instagram"
             >
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-12 w-12 text-muted-foreground hover:text-brand-primary hover:shadow-[0_0_25px_rgba(59,130,246,0.7)] transition-all duration-300 bg-card/50 group-hover:bg-pink-500/20 rounded-xl relative"
-                onClick={() => window.open('https://www.instagram.com/lensshine?igsh=cXYxbHg3Mms5dXZs', '_blank')}
-              >
-                <Instagram className="h-5 w-5 relative z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
-              </Button>
-            </motion.div>
-          </motion.div>
+              <Instagram className="h-4 w-4" strokeWidth={1.6} />
+            </Button>
+          </div>
 
-          {/* Copyright - Full width, centered */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            viewport={{ once: true, margin: "-10px" }}
-            className="text-center text-xs sm:text-sm text-muted-foreground border-t border-border pt-6"
-          >
+          {/* Copyright */}
+          <div className="text-center text-xs text-muted-foreground border-t border-border/80 pt-6 tracking-wide">
             © 2024{' '}
-            <span 
-              className="cursor-pointer hover:text-brand-primary transition-colors font-medium hover:shadow-[0_0_10px_rgba(59,130,246,0.3)] px-1 rounded"
+            <span
+              className="cursor-pointer hover:text-primary transition-colors font-medium px-0.5"
               onClick={handleAdminTrigger}
               title="Shift+Click for Admin Panel"
             >
               Lensshine
             </span>
             . All rights reserved.
-          </motion.div>
+          </div>
         </div>
-      </motion.footer>
+      </footer>
 
       {/* Admin Login Modal */}
       {showAdminLogin && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-background rounded-2xl p-6 w-full max-w-sm">
-            <h3 className="text-lg font-bold text-foreground mb-4">Admin Login</h3>
+          <div className="bg-card border border-border rounded-lg p-6 w-full max-w-sm shadow-xl">
+            <p className="section-eyebrow mb-1">Staff Access</p>
+            <h3 className="text-2xl font-serif font-semibold text-foreground mb-5">Admin Sign In</h3>
             <div className="space-y-4">
               <div>
-                <label className="text-sm text-muted-foreground">Username</label>
+                <label className="text-xs uppercase tracking-[0.12em] text-muted-foreground block mb-1.5">Username</label>
                 <div className="relative">
                   <input
                     type="text"
                     value={credentials.username}
                     onChange={(e) => setCredentials(prev => ({ ...prev, username: e.target.value }))}
-                    className="w-full p-3 rounded-lg bg-card border border-border text-foreground pr-20"
+                    className="w-full p-2.5 rounded-sm bg-background border border-border text-foreground text-sm pr-24 focus:outline-none focus:border-primary"
                     placeholder="Enter your name"
                   />
-                  <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground text-sm">
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs">
                     @lensshine
                   </span>
                 </div>
               </div>
               <div>
-                <label className="text-sm text-muted-foreground">Password</label>
+                <label className="text-xs uppercase tracking-[0.12em] text-muted-foreground block mb-1.5">Password</label>
                 <input
                   type="password"
                   value={credentials.password}
                   onChange={(e) => setCredentials(prev => ({ ...prev, password: e.target.value }))}
-                  className="w-full p-3 rounded-lg bg-card border border-border text-foreground"
-                  placeholder="Dev@7668"
+                  className="w-full p-2.5 rounded-sm bg-background border border-border text-foreground text-sm focus:outline-none focus:border-primary"
+                  placeholder="Enter password"
                 />
-
               </div>
-              <div className="flex gap-3">
-                <Button 
-                  onClick={handleAdminLogin} 
-                  className="btn-neon flex-1"
+              <div className="flex gap-3 pt-1">
+                <Button
+                  onClick={handleAdminLogin}
+                  className="btn-neon flex-1 rounded-sm h-10 text-xs uppercase tracking-[0.14em]"
                   disabled={isLoggingIn}
                 >
                   {isLoggingIn ? 'Logging in...' : 'Login'}
                 </Button>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={() => setShowAdminLogin(false)}
-                  className="flex-1"
+                  className="btn-ghost-neon flex-1 rounded-sm h-10 text-xs uppercase tracking-[0.14em]"
                 >
                   Cancel
                 </Button>

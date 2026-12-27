@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
@@ -26,7 +26,7 @@ const FeaturedProducts = () => {
         .eq('is_active', true)
         .order('position')
         .limit(4);
-      
+
       if (data) {
         setFeaturedContent(data);
       }
@@ -45,7 +45,7 @@ const FeaturedProducts = () => {
         `)
         .eq('featured', true)
         .limit(4);
-      
+
       if (data) {
         setProducts(data);
       }
@@ -54,7 +54,6 @@ const FeaturedProducts = () => {
     }
   };
 
-  // Combine content and products, prioritizing content first
   const featuredItems = [
     ...featuredContent.map(item => ({
       id: item.id,
@@ -80,22 +79,21 @@ const FeaturedProducts = () => {
     })
   ].slice(0, 4);
 
-  // Fallback if no content
   const defaultProducts = [
     {
       id: 1,
       name: 'RICKER',
       description: 'Premium eyeglasses with advanced features',
       media_url: '',
-      fallbackImage: 'bg-gradient-to-br from-amber-400 to-orange-600',
+      fallbackImage: 'bg-gradient-to-br from-[#3D2F24] to-[#1E1712]',
       price: '₹299'
     },
     {
       id: 2,
       name: 'COMMANDER',
-      description: 'Professional sunglasses for executives',
+      description: 'Executive frames with timeless presence',
       media_url: '',
-      fallbackImage: 'bg-gradient-to-br from-gray-800 to-black',
+      fallbackImage: 'bg-gradient-to-br from-[#2B2622] to-[#14110F]',
       price: '₹399'
     }
   ];
@@ -114,35 +112,34 @@ const FeaturedProducts = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 py-8"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
     >
-      <div className="text-center mb-6">
-        <h2 className="text-xl font-bold text-foreground mb-2">
+      <div className="text-center mb-8 sm:mb-10">
+        <p className="section-eyebrow mb-2">Atelier Spotlight</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-foreground mb-2">
           Featured Products
         </h2>
         <p className="text-muted-foreground text-sm">
-          Discover our products through video
+          Hand-selected silhouettes from our current showcase
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {featuredProducts.map((product, index) => (
           <motion.div
             key={product.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.2 }}
-            className="relative rounded-2xl overflow-hidden cursor-pointer product-card"
+            transition={{ duration: 0.45, delay: index * 0.08 }}
+            className="group relative rounded-md overflow-hidden cursor-pointer border border-border bg-secondary"
             onClick={() => product.link_url && navigate(product.link_url)}
           >
-            {/* Media Container */}
-            <div className="aspect-[3/4] relative">
-              {/* Media Content */}
+            <div className="aspect-[3/4] relative overflow-hidden">
               {product.media_url ? (
                 product.media_type === 'video' ? (
                   <video
@@ -155,70 +152,58 @@ const FeaturedProducts = () => {
                     <source src={product.media_url} type="video/mp4" />
                   </video>
                 ) : (
-                  <img 
-                    src={product.media_url} 
+                  <img
+                    src={product.media_url}
                     alt={product.name}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 )
               ) : (
-                <div className={`absolute inset-0 ${product.fallbackImage || 'bg-gradient-to-br from-amber-400 to-orange-600'}`} />
+                <div className={`absolute inset-0 ${product.fallbackImage || 'bg-gradient-to-br from-[#3D2F24] to-[#1E1712]'}`} />
               )}
 
-              {/* Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              
-              {/* Product Info */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                <h3 className="text-lg font-bold mb-1">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#16110D]/85 via-[#16110D]/15 to-transparent" />
+
+              <div className="absolute bottom-0 left-0 right-0 p-4 text-[#FAF5EC]">
+                <h3 className="font-serif text-lg sm:text-xl font-medium mb-1 leading-tight">
                   {product.name}
                 </h3>
-                <p className="text-xs text-white/80 mb-2">
+                <p className="text-[11px] sm:text-xs text-[#E8DEC9]/80 mb-2 line-clamp-2">
                   {product.description}
                 </p>
-                <div className="text-sm font-semibold text-brand-primary">
-                  {product.price}
-                </div>
+                {product.price && (
+                  <div className="text-sm font-medium text-[#D7BA85] tabular-nums">
+                    {product.price}
+                  </div>
+                )}
               </div>
 
-              {/* Play/Pause Button for Videos */}
               {product.media_url && product.media_type === 'video' && (
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => toggleVideo(index === 0 ? videoRef1 : videoRef2)}
-                  className="absolute top-4 right-4 bg-black/30 hover:bg-black/50 text-white"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleVideo(index === 0 ? videoRef1 : videoRef2);
+                  }}
+                  className="absolute top-3 right-3 h-8 w-8 rounded-full bg-[#16110D]/50 hover:bg-[#16110D]/75 text-[#FAF5EC] border border-[#FAF5EC]/20"
                 >
-                  <Play className="h-4 w-4" />
+                  <Play className="h-3.5 w-3.5" />
                 </Button>
               )}
-
-              {/* Hover Effect */}
-              <motion.div
-                whileHover={{ opacity: 1 }}
-                initial={{ opacity: 0 }}
-                className="absolute inset-0 bg-brand-primary/10"
-              />
             </div>
           </motion.div>
         ))}
       </div>
 
-      {/* View All Button */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="text-center mt-6"
-      >
-        <Button 
-          className="btn-neon"
+      <div className="text-center mt-8">
+        <Button
+          className="btn-neon rounded-sm h-10 px-8 text-xs uppercase tracking-[0.16em]"
           onClick={() => window.location.href = '/shop'}
         >
           View All Products
         </Button>
-      </motion.div>
+      </div>
     </motion.section>
   );
 };

@@ -49,11 +49,11 @@ export const FirstVisitAuthPrompt: React.FC = () => {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.95 }}
+          exit={{ opacity: 0, y: 24, scale: 0.97 }}
           transition={{ duration: 0.3 }}
-          className="relative w-full max-w-md bg-card/95 backdrop-blur-md border border-border/80 rounded-2xl shadow-2xl p-5 pointer-events-auto border-t-2 border-t-brand-primary"
+          className="relative w-full max-w-md bg-card/98 backdrop-blur-md border border-border rounded-lg shadow-2xl p-5 pointer-events-auto border-t-2 border-t-primary"
         >
           {/* Close button */}
           <Button
@@ -72,7 +72,7 @@ export const FirstVisitAuthPrompt: React.FC = () => {
             </div>
 
             <div className="flex-1 pr-4">
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="font-serif text-lg font-medium text-foreground">
                 Welcome to Lensshine
               </h3>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -84,7 +84,7 @@ export const FirstVisitAuthPrompt: React.FC = () => {
           <div className="flex items-center gap-2.5 mt-4 pt-3 border-t border-border/40">
             <Button
               onClick={handleSignInClick}
-              className="flex-1 btn-neon h-9 text-xs font-semibold rounded-xl"
+              className="flex-1 btn-neon h-9 text-[11px] uppercase tracking-[0.12em] rounded-sm"
             >
               <LogIn className="h-3.5 w-3.5 mr-1.5" />
               Sign In / Register
@@ -92,9 +92,9 @@ export const FirstVisitAuthPrompt: React.FC = () => {
             <Button
               variant="outline"
               onClick={handleDismiss}
-              className="btn-ghost-neon h-9 text-xs rounded-xl px-4"
+              className="btn-ghost-neon h-9 text-[11px] uppercase tracking-[0.1em] rounded-sm px-4"
             >
-              Continue Browsing
+              Continue
             </Button>
           </div>
         </motion.div>

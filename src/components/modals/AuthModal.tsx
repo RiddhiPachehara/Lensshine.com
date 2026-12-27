@@ -81,10 +81,10 @@ export const AuthModal: React.FC = () => {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 15 }}
         transition={{ duration: 0.2 }}
-        className="relative w-full max-w-md bg-card border border-border/80 rounded-2xl shadow-2xl p-6 z-10 overflow-hidden"
+        className="relative w-full max-w-md bg-card border border-border rounded-lg shadow-2xl p-6 sm:p-7 z-10 overflow-hidden"
       >
-        {/* Glow Accent */}
-        <div className="absolute -top-16 -right-16 w-36 h-36 bg-brand-primary/15 rounded-full blur-3xl pointer-events-none" />
+        {/* Subtle inset brass corner accent */}
+        <div className="absolute -top-16 -right-16 w-32 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Close Button */}
         <Button
@@ -101,7 +101,7 @@ export const AuthModal: React.FC = () => {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-primary/10 text-brand-primary mb-3">
             <Sparkles className="h-6 w-6" />
           </div>
-          <h2 className="text-2xl font-bold text-foreground">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
             {isSignUp ? 'Create Your Account' : 'Welcome to Lensshine'}
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm mt-1">
@@ -218,7 +218,7 @@ export const AuthModal: React.FC = () => {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full btn-neon h-11 text-sm font-semibold rounded-xl mt-2"
+            className="w-full btn-neon h-11 text-xs uppercase tracking-[0.16em] rounded-sm mt-2"
           >
             {isSubmitting ? 'Processing...' : isSignUp ? 'Create Account' : 'Sign In'}
           </Button>

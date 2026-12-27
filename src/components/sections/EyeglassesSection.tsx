@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
 
 const EyeglassesSection = () => {
+  const navigate = useNavigate();
+
   const categories = [
     {
       id: 'men',
@@ -28,64 +31,55 @@ const EyeglassesSection = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 py-8"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 border-t border-border/70"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Eyeglasses
-      </h2>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <p className="section-eyebrow mb-1.5">Optical Frames</p>
+          <h2 className="text-2xl sm:text-3xl font-serif font-medium text-foreground">
+            Eyeglasses
+          </h2>
+        </div>
+        <Button
+          variant="outline"
+          onClick={() => navigate('/shop?category=eyeglasses')}
+          className="btn-ghost-neon self-start sm:self-auto rounded-sm h-9 px-5 text-xs uppercase tracking-[0.14em]"
+        >
+          Browse All Eyeglasses
+        </Button>
+      </div>
 
-      {/* Force 4 in a row even on mobile */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
         {categories.map((category, index) => (
           <motion.div
             key={category.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="cursor-pointer"
+            transition={{ duration: 0.45, delay: index * 0.06 }}
+            onClick={() => navigate('/shop?category=eyeglasses')}
+            className="group cursor-pointer text-center"
           >
-            {/* Category Image */}
-            <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-full overflow-hidden mb-2 relative shadow-md mx-auto">
-              <img
-                src={category.image}
-                alt={category.title}
-                className="w-full h-full object-cover"
-              />
-              {/* Hover Glow Effect */}
-              <motion.div
-                whileHover={{ opacity: 1 }}
-                initial={{ opacity: 0 }}
-                className="absolute inset-0 bg-white/20 rounded-full"
-              />
+            <div className="aspect-square max-w-[160px] rounded-full overflow-hidden mb-3 mx-auto border border-border bg-secondary p-1 transition-all duration-300 group-hover:border-primary group-hover:shadow-md">
+              <div className="w-full h-full rounded-full overflow-hidden">
+                <img
+                  src={category.image}
+                  alt={category.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
             </div>
-            
-            {/* Category Title */}
-            <p className="text-center text-xs sm:text-sm font-medium text-foreground">
+
+            <p className="font-serif text-sm sm:text-base font-medium text-foreground group-hover:text-primary transition-colors">
               {category.title}
             </p>
           </motion.div>
         ))}
       </div>
-
-      {/* Browse All Button */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="mt-6 text-center"
-      >
-        <Button variant="outline" className="btn-ghost-neon">
-          Browse All Eyeglasses
-        </Button>
-      </motion.div>
     </motion.section>
   );
 };

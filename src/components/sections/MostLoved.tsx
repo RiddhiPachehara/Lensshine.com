@@ -46,7 +46,6 @@ const MostLoved = () => {
     }
   };
 
-  // Fallback product
   const defaultProduct = {
     id: 'pilot-golden-black',
     name: 'PILOT',
@@ -64,134 +63,106 @@ const MostLoved = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 py-8"
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
     >
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-foreground mb-2">
+      <div className="text-center mb-8 sm:mb-10">
+        <p className="section-eyebrow mb-2">Patron&apos;s Choice</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-foreground mb-2">
           Most Loved
         </h2>
         <p className="text-muted-foreground text-sm">
-          Customers favourite listed every 15 days
+          Our customers&apos; favorite release, refreshed every fifteen days
         </p>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="relative rounded-2xl overflow-hidden product-card cursor-pointer"
+      <div
         onClick={() => navigate(`/product/${product.id}`)}
+        className="group grid md:grid-cols-2 rounded-lg overflow-hidden border border-border bg-card shadow-sm hover:border-primary/50 transition-all duration-300 cursor-pointer"
       >
-        {/* Product Image */}
-        <div className="aspect-[4/3] relative overflow-hidden bg-muted">
-          <img 
-            src={product.image} 
+        {/* Photography Side */}
+        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[380px] overflow-hidden bg-secondary">
+          <img
+            src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          
-          {/* Limited Edition Badge */}
-          {product.isLimited && (
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.4, type: "spring" }}
-              className="absolute top-4 right-4 bg-brand-primary text-brand-dark px-3 py-1 rounded-full text-xs font-bold"
-            >
-              LIMITED
-            </motion.div>
-          )}
-
-          {/* Discount Badge */}
-          <motion.div
-            initial={{ x: -100 }}
-            animate={{ x: 0 }}
-            transition={{ delay: 0.3, type: "spring" }}
-            className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold"
-          >
-            {product.discount}
-          </motion.div>
-
-          {/* Product Info */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-            {/* Rating */}
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3 w-3 ${
-                      i < Math.floor(product.rating)
-                        ? 'text-yellow-400 fill-current'
-                        : 'text-gray-400'
-                    }`}
-                  />
-                ))}
-                <span className="text-xs ml-1">
-                  {product.rating} ({product.reviews})
-                </span>
-              </div>
-            </div>
-
-            {/* Product Name */}
-            <h3 className="text-2xl font-bold mb-2 text-center">
-              {product.name}
-            </h3>
-            
-            {/* Product Description */}
-            <p className="text-sm text-white/90 mb-4 text-center">
-              {product.description}
-            </p>
-
-            {/* Price */}
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="text-xl font-bold text-brand-primary">
-                {product.price}
+          <div className="absolute top-4 left-4 flex items-center gap-2">
+            <span className="bg-[#1C1611]/90 text-[#FAF5EC] border border-[#C7A46B]/50 px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-[0.16em] font-medium">
+              {product.discount}
+            </span>
+            {product.isLimited && (
+              <span className="bg-[#C7A46B] text-[#1C1611] px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-[0.16em] font-semibold">
+                Limited
               </span>
-              <span className="text-sm text-white/60 line-through">
-                {product.originalPrice}
-              </span>
-            </div>
+            )}
+          </div>
+        </div>
 
-            {/* Action Buttons */}
-            <div className="flex gap-3">
-              <Button className="btn-neon flex-1 shock-pulse">
-                Buy Now
-              </Button>
-              <Button variant="ghost" size="icon" className="text-white hover:text-brand-primary">
-                <Heart className="h-5 w-5" />
-              </Button>
-            </div>
+        {/* Details Side */}
+        <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12 bg-card">
+          <div className="flex items-center gap-1.5 mb-4">
+            {[...Array(5)].map((_, i) => (
+              <Star
+                key={i}
+                className={`h-3.5 w-3.5 ${
+                  i < Math.floor(product.rating)
+                    ? 'text-primary fill-current'
+                    : 'text-border'
+                }`}
+              />
+            ))}
+            <span className="text-xs text-muted-foreground ml-1 tabular-nums">
+              {product.rating} · {product.reviews} reviews
+            </span>
           </div>
 
-          {/* Hover Effect */}
-          <motion.div
-            whileHover={{ opacity: 1 }}
-            initial={{ opacity: 0 }}
-            className="absolute inset-0 bg-brand-primary/10"
-          />
-        </div>
-      </motion.div>
+          <h3 className="font-display text-3xl sm:text-4xl font-medium text-foreground mb-2">
+            {product.name}
+          </h3>
 
-      {/* View More */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="text-center mt-6"
-      >
-        <Button variant="outline" className="btn-ghost-neon">
+          <p className="text-sm sm:text-base text-muted-foreground mb-6 leading-relaxed">
+            {product.description}
+          </p>
+
+          <div className="flex items-baseline gap-3 mb-7 pb-6 border-b border-border">
+            <span className="text-2xl sm:text-3xl font-serif font-semibold text-foreground tabular-nums">
+              {product.price}
+            </span>
+            <span className="text-sm text-muted-foreground line-through tabular-nums">
+              {product.originalPrice}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button className="btn-neon flex-1 h-11 rounded-sm text-xs uppercase tracking-[0.16em]">
+              Buy Now
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={(e) => e.stopPropagation()}
+              className="btn-ghost-neon h-11 w-11 rounded-sm shrink-0"
+              aria-label="Add to wishlist"
+            >
+              <Heart className="h-4 w-4" strokeWidth={1.6} />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="text-center mt-8">
+        <Button
+          variant="outline"
+          onClick={() => navigate('/shop')}
+          className="btn-ghost-neon rounded-sm h-10 px-7 text-xs uppercase tracking-[0.16em]"
+        >
           View All Bestsellers
         </Button>
-      </motion.div>
+      </div>
     </motion.section>
   );
 };

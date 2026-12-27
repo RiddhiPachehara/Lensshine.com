@@ -69,7 +69,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
     return (
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
         <div className="bg-white dark:bg-card rounded-lg p-8">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500 mx-auto"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
           <p className="text-center mt-4 text-gray-600 dark:text-gray-400">Verifying admin access...</p>
         </div>
       </div>
@@ -130,7 +130,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3">
-              <Settings className="h-6 w-6 text-sky-500" />
+              <Settings className="h-6 w-6 text-primary" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 Lensshine Admin
               </h2>
@@ -157,7 +157,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
                         activeTab === tab.id
-                          ? 'bg-sky-500 text-white'
+                          ? 'bg-primary text-primary-foreground'
                           : 'text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                       }`}
                     >
@@ -177,7 +177,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                     Product Management
                   </h3>
                   <div className="space-y-4">
-                    <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+                    <Button className="btn-neon rounded-sm">
                       <Upload className="h-4 w-4 mr-2" />
                       Add New Product
                     </Button>
@@ -217,7 +217,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
                         className="w-20 h-10"
                       />
                     </div>
-                    <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+                    <Button className="btn-neon rounded-sm">
                       Save Settings
                     </Button>
                   </div>

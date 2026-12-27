@@ -1,171 +1,243 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
-const TodaysMoodSection = () => {
-  const [menScrollX, setMenScrollX] = useState(0);
-  const [womenScrollX, setWomenScrollX] = useState(0);
+interface MoodLook {
+  img: string;
+  label: string;
+}
 
-  const menImages = [
-    "/images/collections/today's mood/men1.png",
-    "/images/collections/today's mood/men2.png",
-    "/images/collections/today's mood/men3.png",
-  ];
+interface SpotlightCarouselProps {
+  title: string;
+  eyebrow: string;
+  looks: MoodLook[];
+  initialDelayMs?: number;
+  intervalMs?: number;
+  onNavigateShop: () => void;
+}
 
-  const womenImages = [
-    "/images/collections/today's mood/women1.png",
-    "/images/collections/today's mood/women2.jpg",
-    "/images/collections/today's mood/women3.jpg",
-  ];
-
-  const menTexts = ["CEO Look", "Casual Wear", "Athletic Look"];
-  const womenTexts = ["Boss Lady", "Glam Queen", "Athletic Look"];
-
-  const cardWidth = 160; // Approximate card width including margins
-  const menTotalWidth = menImages.length * cardWidth;
-  const womenTotalWidth = womenImages.length * cardWidth;
+const SpotlightCarousel: React.FC<SpotlightCarouselProps> = ({
+  title,
+  eyebrow,
+  looks,
+  initialDelayMs = 0,
+  intervalMs = 3600,
+  onNavigateShop,
+}) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    const menInterval = setInterval(() => {
-      setMenScrollX(prev => (prev - cardWidth) % -menTotalWidth);
-    }, 3000);
+    if (isPaused) return;
 
-    const womenInterval = setInterval(() => {
-      setWomenScrollX(prev => (prev - cardWidth) % -womenTotalWidth);
-    }, 3000);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+    const timeoutId = setTimeout(() => {
+      intervalId = setInterval(() => {
+        setActiveIndex((prev) => (prev + 1) % looks.length);
+      }, intervalMs);
+    }, initialDelayMs);
 
     return () => {
-      clearInterval(menInterval);
-      clearInterval(womenInterval);
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
     };
-  }, [menTotalWidth, womenTotalWidth]);
+  }, [isPaused, looks.length, intervalMs, initialDelayMs]);
 
-  const renderCarousel = (images, texts, scrollX, setScrollX, totalWidth, isMen) => {
-    const duplicatedImages = [...images, ...images];
-    const duplicatedTexts = [...texts, ...texts];
-
-    return (
-      <div className="relative overflow-hidden w-full h-[220px] md:h-[260px] flex items-center">
-        <motion.div
-          className="flex whitespace-nowrap"
-          animate={{ x: scrollX }}
-          transition={{
-            x: {
-              type: "spring",
-              stiffness: 300,
-              damping: 30,
-              repeat: Infinity,
-              repeatType: "loop",
-              repeatDelay: 0,
-            },
-          }}
-        >
-          {duplicatedImages.map((img, index) => (
-            <motion.div
-              key={`${isMen ? 'men' : 'women'}-${index}`}
-              className="flex-shrink-0 w-[140px] md:w-[180px] h-[200px] md:h-[240px] mx-2 flex flex-col items-center justify-center"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <div className="relative w-full h-[160px] md:h-[200px] rounded-[30px_15px_30px_15px] overflow-hidden shadow-lg border border-gray-700">
-                <motion.img
-                  src={img}
-                  alt={`${isMen ? "Men's" : "Women's"} ${texts[index % texts.length]}`}
-                  className="w-full h-full object-cover"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6 }}
-                />
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                />
-                <motion.div
-                  className="absolute bottom-2 left-2 right-2"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  <p className="text-white text-xs md:text-sm font-bold uppercase tracking-wide drop-shadow-lg text-center">
-                    {texts[index % texts.length]}
-                  </p>
-                </motion.div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    );
+  const getRelativePosition = (index: number): -1 | 0 | 1 => {
+    const total = looks.length;
+    const diff = (index - activeIndex + total) % total;
+    if (diff === 0) return 0;
+    if (diff === 1) return 1;
+    return -1;
   };
 
   return (
-    <section className="relative py-8 md:py-12 bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
-      {/* Black + Grey animated grid background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="w-full h-full bg-[linear-gradient(to_right,#2f2f2f_1px,transparent_1px),linear-gradient(to_bottom,#4b4b4b_1px,transparent_1px)] bg-[length:40px_40px] opacity-20 animate-pulse" />
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+    >
+      {/* Row Header */}
+      <div className="flex items-end justify-between mb-6 border-b border-[#C7A46B]/25 pb-3">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.22em] text-[#C7A46B] mb-1">
+            {eyebrow}
+          </p>
+          <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#FAF5EC]">
+            {title}
+          </h3>
+        </div>
+        <button
+          type="button"
+          onClick={onNavigateShop}
+          className="text-[11px] uppercase tracking-[0.16em] text-[#E8DEC9]/80 hover:text-[#D7BA85] transition-colors pb-0.5"
+        >
+          Explore All →
+        </button>
       </div>
 
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+      {/* Choreographed 3-Card Sculptural Spotlight Stage */}
+      <div className="relative w-full h-[270px] sm:h-[330px] md:h-[380px] overflow-hidden flex items-center justify-center">
+        {looks.map((look, index) => {
+          const pos = getRelativePosition(index);
+          const isCenter = pos === 0;
+
+          return (
+            <motion.button
+              key={`${title}-${look.label}`}
+              type="button"
+              onClick={() => (isCenter ? onNavigateShop() : setActiveIndex(index))}
+              initial={false}
+              animate={{
+                x: pos === 0 ? '0%' : pos === 1 ? '82%' : '-82%',
+                scale: isCenter ? 1 : 0.84,
+                opacity: isCenter ? 1 : 0.58,
+                rotateY: pos === 0 ? 0 : pos === 1 ? -8 : 8,
+              }}
+              transition={{
+                duration: 0.9,
+                ease: [0.32, 0.72, 0, 1],
+              }}
+              style={{
+                zIndex: isCenter ? 20 : 10,
+                transformPerspective: 900,
+              }}
+              className={`group absolute w-[190px] sm:w-[235px] md:w-[275px] aspect-[3/4] rounded-[28px_10px_28px_10px] overflow-hidden bg-[#221C17] border transition-colors duration-500 text-left focus:outline-none ${
+                isCenter
+                  ? 'border-[#C7A46B]/80 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.75)] cursor-pointer'
+                  : 'border-[#C7A46B]/25 shadow-md hover:opacity-80 cursor-pointer'
+              }`}
+              aria-label={isCenter ? `Explore ${look.label}` : `Focus ${look.label}`}
+            >
+              <img
+                src={look.img}
+                alt={`${title} – ${look.label}`}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+
+              {/* Subtle Editorial Scrim */}
+              <div
+                className={`absolute inset-0 transition-opacity duration-500 bg-gradient-to-t from-[#130F0C]/90 via-[#130F0C]/15 to-transparent ${
+                  isCenter ? 'opacity-100' : 'opacity-75'
+                }`}
+              />
+
+              {/* Corner Numeral */}
+              <span
+                className={`absolute top-3.5 right-4 font-serif text-xs tracking-[0.2em] transition-opacity duration-500 ${
+                  isCenter ? 'text-[#D7BA85] opacity-100' : 'text-[#E8DEC9]/60 opacity-0'
+                }`}
+              >
+                0{index + 1} / 0{looks.length}
+              </span>
+
+              {/* Label */}
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-center">
+                <p
+                  className={`font-serif tracking-wide transition-all duration-500 ${
+                    isCenter
+                      ? 'text-lg sm:text-xl text-[#FAF5EC] translate-y-0'
+                      : 'text-sm sm:text-base text-[#E8DEC9]/80 translate-y-1'
+                  }`}
+                >
+                  {look.label}
+                </p>
+                <div
+                  className={`mx-auto mt-1.5 h-px bg-[#C7A46B] transition-all duration-500 ${
+                    isCenter ? 'w-10 opacity-100' : 'w-0 opacity-0'
+                  }`}
+                />
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {/* Minimal Brass Step Indicators */}
+      <div className="flex items-center justify-center gap-2 mt-5">
+        {looks.map((look, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <button
+              key={`dot-${look.label}`}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show ${look.label}`}
+              className={`h-1 rounded-full transition-all duration-500 ${
+                isActive
+                  ? 'w-8 bg-[#C7A46B]'
+                  : 'w-2 bg-[#C7A46B]/30 hover:bg-[#C7A46B]/60'
+              }`}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const TodaysMoodSection = () => {
+  const navigate = useNavigate();
+
+  const menLooks: MoodLook[] = [
+    { img: "/images/collections/today's mood/men1.png", label: "CEO Look" },
+    { img: "/images/collections/today's mood/men2.png", label: "Casual Wear" },
+    { img: "/images/collections/today's mood/men3.png", label: "Athletic Look" },
+  ];
+
+  const womenLooks: MoodLook[] = [
+    { img: "/images/collections/today's mood/women1.png", label: "Boss Lady" },
+    { img: "/images/collections/today's mood/women2.jpg", label: "Glam Queen" },
+    { img: "/images/collections/today's mood/women3.jpg", label: "Athletic Look" },
+  ];
+
+  return (
+    <section className="relative py-14 sm:py-20 bg-[#1B1612] border-y border-[#C7A46B]/20 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center mb-8 md:mb-12"
-          initial={{ opacity: 0, y: -30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-center mb-10 sm:mb-14"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl md:text-4xl font-extrabold text-gray-300 tracking-wide select-none inline-block">
-            Today's Mood
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#C7A46B] mb-2">
+            Editorial Lookbook
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#FAF5EC]">
+            Today&apos;s Mood <span className="italic text-[#D7BA85]">Look</span>
           </h2>
-          <span className="text-2xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 ml-2">
-            Look
-          </span>
-          <p className="mt-4 text-gray-400 text-sm md:text-base font-light">
-            Discover every look, for every style.
+          <p className="mt-3 text-[#C9BDA9] text-sm max-w-md mx-auto">
+            Discover a curated silhouette for every hour, setting, and mood.
           </p>
         </motion.div>
 
-        {/* Men's Section */}
-        <motion.section
-          className="mb-12 md:mb-16"
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div className="flex items-center justify-between mb-6 md:mb-8">
-            <h3 className="text-xl md:text-2xl font-semibold text-gray-400 tracking-wide uppercase select-none">
-              Men's Mood
-            </h3>
-            <motion.button
-              className="px-4 py-2 text-sm font-medium text-gray-300 border border-gray-600 rounded-full hover:bg-gray-800 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Explore All
-            </motion.button>
-          </div>
-          {renderCarousel(menImages, menTexts, menScrollX, setMenScrollX, menTotalWidth, true)}
-        </motion.section>
-
-        {/* Women's Section */}
-        <motion.section
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-        >
-          <div className="flex items-center justify-between mb-6 md:mb-8">
-            <h3 className="text-xl md:text-2xl font-semibold text-gray-400 tracking-wide uppercase select-none">
-              Women's Mood
-            </h3>
-            <motion.button
-              className="px-4 py-2 text-sm font-medium text-gray-300 border border-gray-600 rounded-full hover:bg-gray-800 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Explore All
-            </motion.button>
-          </div>
-          {renderCarousel(womenImages, womenTexts, womenScrollX, setWomenScrollX, womenTotalWidth, false)}
-        </motion.section>
+        <div className="space-y-14 sm:space-y-20">
+          <SpotlightCarousel
+            title="Men's Mood"
+            eyebrow="Tailored Perspectives"
+            looks={menLooks}
+            initialDelayMs={0}
+            intervalMs={3600}
+            onNavigateShop={() => navigate('/shop')}
+          />
+          <SpotlightCarousel
+            title="Women's Mood"
+            eyebrow="Refined Statements"
+            looks={womenLooks}
+            initialDelayMs={1800}
+            intervalMs={3600}
+            onNavigateShop={() => navigate('/shop')}
+          />
+        </div>
       </div>
     </section>
   );

@@ -71,7 +71,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 15 }}
         transition={{ duration: 0.2 }}
-        className="relative w-full max-w-md bg-card border border-border/80 rounded-2xl shadow-2xl p-6 z-10"
+        className="relative w-full max-w-md bg-card border border-border rounded-lg shadow-2xl p-6 z-10"
       >
         {/* Close Button */}
         <Button
@@ -85,7 +85,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
 
         {/* Title */}
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-foreground">Edit Profile</h2>
+          <h2 className="font-serif text-2xl font-medium text-foreground">Edit Profile</h2>
           <p className="text-muted-foreground text-xs sm:text-sm mt-0.5">
             Update your account details and avatar
           </p>
@@ -168,7 +168,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
             <Button
               type="submit"
               disabled={isSaving || !fullName.trim()}
-              className="flex-1 btn-neon h-11 text-sm font-semibold rounded-xl"
+              className="flex-1 btn-neon h-10 text-xs uppercase tracking-[0.14em] rounded-sm"
             >
               <Save className="h-4 w-4 mr-2" />
               {isSaving ? 'Saving...' : 'Save Changes'}
@@ -177,7 +177,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
               type="button"
               variant="outline"
               onClick={onClose}
-              className="btn-ghost-neon h-11 text-sm rounded-xl px-5"
+              className="btn-ghost-neon h-10 text-xs uppercase tracking-[0.14em] rounded-sm px-5"
             >
               Cancel
             </Button>

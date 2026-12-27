@@ -223,13 +223,13 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                       onClick={() => setSelections(prev => ({ ...prev, lensType: type.id }))}
                       className={`p-4 rounded-2xl border-2 transition-all text-left ${
                         isSelected
-                          ? 'border-sky-500 bg-sky-50 dark:bg-sky-900/20 shadow-lg'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-sky-300 dark:hover:border-sky-600'
+                          ? 'border-primary bg-accent/60 shadow-sm'
+                          : 'border-border hover:border-primary/50'
                       }`}
                     >
                       <div className="flex items-start gap-4">
                         <div className={`p-3 rounded-xl ${
-                          isSelected ? 'bg-sky-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+                          isSelected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                         }`}>
                           <Icon className="h-6 w-6" />
                         </div>
@@ -266,13 +266,13 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                       onClick={() => setSelections(prev => ({ ...prev, powerType: type.id }))}
                       className={`p-4 rounded-2xl border-2 transition-all text-left ${
                         isSelected
-                          ? 'border-sky-500 bg-sky-50 dark:bg-sky-900/20 shadow-lg'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-sky-300 dark:hover:border-sky-600'
+                          ? 'border-primary bg-accent/60 shadow-sm'
+                          : 'border-border hover:border-primary/50'
                       }`}
                     >
                       <div className="flex items-start gap-4">
                         <div className={`p-3 rounded-xl ${
-                          isSelected ? 'bg-sky-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+                          isSelected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                         }`}>
                           <Icon className="h-6 w-6" />
                         </div>
@@ -308,8 +308,8 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                       onClick={() => setSelections(prev => ({ ...prev, lensOption: option.id }))}
                       className={`p-6 rounded-2xl border-2 transition-all text-left ${
                         isSelected
-                          ? 'border-sky-500 bg-sky-50 dark:bg-sky-900/20 shadow-lg'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-sky-300 dark:hover:border-sky-600'
+                          ? 'border-primary bg-accent/60 shadow-sm'
+                          : 'border-border hover:border-primary/50'
                       }`}
                     >
                       <div className="flex justify-between items-start">
@@ -317,7 +317,7 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                           <h4 className="font-semibold text-lg text-gray-900 dark:text-white">{option.title}</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{option.description}</p>
                         </div>
-                        <span className="text-lg font-bold text-sky-600 dark:text-sky-400">{option.price}</span>
+                        <span className="text-lg font-serif font-semibold text-primary tabular-nums">{option.price}</span>
                       </div>
                     </button>
                   );
@@ -351,12 +351,12 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                           onClick={() => setSelections(prev => ({ ...prev, powerStrength: strength.id }))}
                           className={`p-4 rounded-2xl border-2 transition-all text-center ${
                             isSelected
-                              ? 'border-sky-500 bg-sky-50 dark:bg-sky-900/20 shadow-lg'
-                              : 'border-gray-200 dark:border-gray-700 hover:border-sky-300 dark:hover:border-sky-600'
+                              ? 'border-primary bg-accent/60 shadow-sm'
+                              : 'border-border hover:border-primary/50'
                           }`}
                         >
                           <div className="text-lg font-semibold text-gray-900 dark:text-white">{strength.title}</div>
-                          <div className="text-sky-600 dark:text-sky-400 font-bold">{strength.subtitle}</div>
+                          <div className="text-primary font-semibold">{strength.subtitle}</div>
                           <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">{strength.description}</div>
                         </button>
                       );
@@ -377,13 +377,13 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
                           onClick={() => setSelections(prev => ({ ...prev, prescriptionMethod: method.id }))}
                           className={`p-4 rounded-2xl border-2 transition-all text-left ${
                             isSelected
-                              ? 'border-sky-500 bg-sky-50 dark:bg-sky-900/20 shadow-lg'
-                              : 'border-gray-200 dark:border-gray-700 hover:border-sky-300 dark:hover:border-sky-600'
+                              ? 'border-primary bg-accent/60 shadow-sm'
+                              : 'border-border hover:border-primary/50'
                           }`}
                         >
                           <div className="flex items-center gap-4">
                             <div className={`p-3 rounded-xl ${
-                              isSelected ? 'bg-sky-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
+                              isSelected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                             }`}>
                               <Icon className="h-6 w-6" />
                             </div>
@@ -417,7 +417,7 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
               <Button
                 onClick={handleNext}
                 disabled={!isStepValid()}
-                className="flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white"
+                className="flex items-center gap-2 btn-neon rounded-sm text-xs uppercase tracking-[0.14em]"
               >
                 Next
                 <ArrowRight className="h-4 w-4" />
@@ -426,7 +426,7 @@ const BuyNowModal: React.FC<BuyNowModalProps> = ({ isOpen, onClose, productId })
               <Button
                 onClick={handleFinish}
                 disabled={!isStepValid()}
-                className="bg-sky-500 hover:bg-sky-600 text-white"
+                className="btn-neon rounded-sm text-xs uppercase tracking-[0.14em]"
               >
                 Add to Cart
               </Button>

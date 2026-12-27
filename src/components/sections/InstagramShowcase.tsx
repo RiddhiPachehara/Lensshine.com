@@ -46,7 +46,6 @@ const DEFAULT_REELS: ShowcaseReel[] = [
   }
 ];
 
-// Helper to extract shortcode from an Instagram URL
 const extractShortcode = (url: string): string => {
   const match = url.match(/\/reel\/([a-zA-Z0-9_-]+)/) || url.match(/\/p\/([a-zA-Z0-9_-]+)/);
   return match ? match[1] : '';
@@ -70,7 +69,7 @@ const InstagramShowcase = () => {
         .eq('is_active', true)
         .order('position')
         .limit(10);
-      
+
       if (!error && data && data.length > 0) {
         const mapped = data.map((item: any) => ({
           id: item.id,
@@ -116,71 +115,71 @@ const InstagramShowcase = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 sm:px-6 lg:px-8 py-10 max-w-7xl mx-auto"
+      className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 max-w-7xl mx-auto border-t border-border/70"
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-end justify-between mb-7 gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-1">
-            Instagram Showcase
+          <p className="section-eyebrow mb-1.5">@lensshine</p>
+          <h2 className="text-2xl sm:text-3xl font-serif font-medium text-foreground">
+            Journal &amp; Reels
           </h2>
-          <p className="text-muted-foreground text-xs sm:text-sm">
-            See how others style their Lensshine
+          <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+            See how patrons style their Lensshine frames
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          {/* Scroll arrows for desktop */}
-          <div className="hidden md:flex items-center gap-1 mr-2">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="hidden md:flex items-center gap-1 mr-1">
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full border-border/60 hover:bg-muted"
+              className="h-8 w-8 rounded-full border-border bg-card hover:border-primary/60"
               onClick={scrollLeft}
               aria-label="Previous reels"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.6} />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 rounded-full border-border/60 hover:bg-muted"
+              className="h-8 w-8 rounded-full border-border bg-card hover:border-primary/60"
               onClick={scrollRight}
               aria-label="Next reels"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
             </Button>
           </div>
 
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="text-foreground hover:text-primary"
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full text-foreground hover:text-primary"
             onClick={toggleMute}
             aria-label={isMuted ? "Unmute videos" : "Mute videos"}
           >
-            {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+            {isMuted ? <VolumeX className="h-4 w-4" strokeWidth={1.6} /> : <Volume2 className="h-4 w-4" strokeWidth={1.6} />}
           </Button>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="text-brand-primary hover:text-brand-primary/80"
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full text-primary hover:bg-accent/60"
             onClick={() => window.open('https://www.instagram.com/lensshine?igsh=cXYxbHg3Mms5dXZs', '_blank', 'noopener,noreferrer')}
             aria-label="Visit Instagram"
           >
-            <Instagram className="h-5 w-5" />
+            <Instagram className="h-4 w-4" strokeWidth={1.6} />
           </Button>
         </div>
       </div>
 
       {/* Reels Carousel */}
       <div className="relative">
-        <div 
+        <div
           ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4 pt-1 px-1"
+          className="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-3"
         >
           {displayReels.map((reel, index) => {
             const shortcode = reel.shortcode || extractShortcode(reel.instagram_url);
@@ -189,14 +188,13 @@ const InstagramShowcase = () => {
             return (
               <motion.div
                 key={reel.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
                 onClick={() => handleReelClick(reel.instagram_url)}
-                className="relative w-[210px] sm:w-[230px] md:w-[250px] h-[370px] sm:h-[400px] md:h-[440px] rounded-2xl overflow-hidden cursor-pointer flex-shrink-0 snap-center border border-border/50 bg-neutral-900 shadow-md hover:shadow-2xl hover:border-brand-primary/50 transition-all duration-300 group"
+                className="relative w-[210px] sm:w-[230px] md:w-[245px] h-[360px] sm:h-[395px] md:h-[420px] rounded-md overflow-hidden cursor-pointer flex-shrink-0 snap-center border border-border bg-[#1B1612] shadow-sm hover:border-primary/60 transition-all duration-300 group"
               >
-                {/* Direct Video if available */}
                 {reel.video_url ? (
                   <video
                     ref={(el) => { videoRefs.current[String(reel.id)] = el; }}
@@ -209,8 +207,7 @@ const InstagramShowcase = () => {
                     poster={reel.thumbnail_url}
                   />
                 ) : embedUrl ? (
-                  /* Instagram Embedded Reel */
-                  <div className="absolute inset-0 w-full h-full bg-neutral-950 flex items-center justify-center overflow-hidden">
+                  <div className="absolute inset-0 w-full h-full bg-[#1B1612] flex items-center justify-center overflow-hidden">
                     <iframe
                       src={embedUrl}
                       title={`Instagram Reel ${index + 1}`}
@@ -221,36 +218,30 @@ const InstagramShowcase = () => {
                     />
                   </div>
                 ) : (
-                  /* Fallback Reel Preview Card */
-                  <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-950 flex flex-col items-center justify-center p-6 text-center">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white mb-4 shadow-lg">
-                      <Instagram className="h-7 w-7" />
+                  <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#2B221B] to-[#16120F] flex flex-col items-center justify-center p-6 text-center">
+                    <div className="w-12 h-12 rounded-full border border-[#C7A46B]/50 flex items-center justify-center text-[#D7BA85] mb-4">
+                      <Instagram className="h-5 w-5" strokeWidth={1.6} />
                     </div>
-                    <span className="text-white font-semibold text-sm">@lensshine</span>
-                    <p className="text-xs text-neutral-400 mt-2 line-clamp-2">
+                    <span className="text-[#FAF5EC] font-serif text-base">@lensshine</span>
+                    <p className="text-xs text-[#C9BDA9] mt-2 line-clamp-2">
                       {reel.caption || 'Watch on Instagram'}
                     </p>
                   </div>
                 )}
 
-                {/* Soft gradient overlay for contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none transition-opacity duration-300 group-hover:from-black/90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#16110D]/80 via-transparent to-[#16110D]/25 pointer-events-none" />
 
-                {/* Top Instagram Handle Badge */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-20 pointer-events-none">
-                  <div className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-white text-[11px] font-medium border border-white/10">
-                    <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                    <span>Reel</span>
-                  </div>
-                  <div className="w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white border border-white/10 group-hover:bg-brand-primary group-hover:text-brand-dark transition-colors">
-                    <Instagram className="h-3.5 w-3.5" />
+                  <span className="bg-[#16110D]/65 backdrop-blur-sm px-2.5 py-0.5 rounded-sm text-[#FAF5EC] text-[10px] uppercase tracking-[0.16em] border border-[#FAF5EC]/15">
+                    Reel
+                  </span>
+                  <div className="w-7 h-7 rounded-full bg-[#16110D]/65 backdrop-blur-sm flex items-center justify-center text-[#FAF5EC] border border-[#FAF5EC]/15 group-hover:border-[#C7A46B] group-hover:text-[#D7BA85] transition-colors">
+                    <Instagram className="h-3.5 w-3.5" strokeWidth={1.6} />
                   </div>
                 </div>
 
-                {/* Interactive Clickable Overlay */}
                 <div className="absolute inset-0 z-10" />
 
-                {/* Bottom "Tap to view" Action Pill */}
                 <div className="absolute bottom-3 left-3 right-3 z-20 pointer-events-auto">
                   <button
                     type="button"
@@ -258,10 +249,10 @@ const InstagramShowcase = () => {
                       e.stopPropagation();
                       handleReelClick(reel.instagram_url);
                     }}
-                    className="w-full py-2.5 px-3 rounded-xl bg-black/75 hover:bg-brand-primary text-white hover:text-brand-dark text-xs font-semibold backdrop-blur-md border border-white/20 hover:border-transparent flex items-center justify-center gap-2 shadow-lg transition-all duration-200 active:scale-95"
+                    className="w-full py-2 px-3 rounded-sm bg-[#FAF5EC]/90 hover:bg-[#C7A46B] text-[#1C1611] text-[11px] uppercase tracking-[0.14em] font-medium flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Instagram className="h-3.5 w-3.5 shrink-0" />
-                    <span>Tap to view</span>
+                    <Instagram className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+                    <span>View Reel</span>
                   </button>
                 </div>
               </motion.div>
@@ -271,29 +262,23 @@ const InstagramShowcase = () => {
       </div>
 
       {/* Action Buttons */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex flex-col sm:flex-row gap-3 mt-6"
-      >
-        <Button 
-          className="btn-neon flex-1 h-11"
+      <div className="flex flex-col sm:flex-row gap-3 mt-7 max-w-md mx-auto">
+        <Button
+          className="btn-neon flex-1 h-10 rounded-sm text-xs uppercase tracking-[0.15em]"
           onClick={() => window.open('https://www.instagram.com/lensshine?igsh=cXYxbHg3Mms5dXZs', '_blank', 'noopener,noreferrer')}
         >
-          <ExternalLink className="h-4 w-4 mr-2" />
+          <ExternalLink className="h-3.5 w-3.5 mr-2" strokeWidth={1.6} />
           Explore More
         </Button>
-        <Button 
-          variant="outline" 
-          className="btn-ghost-neon flex-1 h-11"
+        <Button
+          variant="outline"
+          className="btn-ghost-neon flex-1 h-10 rounded-sm text-xs uppercase tracking-[0.15em]"
           onClick={() => window.open('https://www.instagram.com/lensshine?igsh=cXYxbHg3Mms5dXZs', '_blank', 'noopener,noreferrer')}
         >
-          <Instagram className="h-4 w-4 mr-2" />
+          <Instagram className="h-3.5 w-3.5 mr-2" strokeWidth={1.6} />
           Follow Lensshine
         </Button>
-      </motion.div>
+      </div>
     </motion.section>
   );
 };

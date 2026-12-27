@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Compass, Feather, Shield, Sparkles, Microscope, Smartphone } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 const ExclusivelyAtLensshine = () => {
@@ -18,7 +19,7 @@ const ExclusivelyAtLensshine = () => {
         .eq('is_active', true)
         .order('position')
         .limit(6);
-      
+
       if (data && data.length > 0) {
         setExclusiveContent(data);
       }
@@ -27,147 +28,128 @@ const ExclusivelyAtLensshine = () => {
     }
   };
 
-  // Default fallback items
+  const icons = [Compass, Feather, Shield, Sparkles, Microscope, Smartphone];
+
   const defaultItems = [
     {
       id: 1,
-      title: 'AUTO FIT',
-      subtitle: 'Self-adjusting frame technology',
+      title: 'Auto Fit',
+      subtitle: 'Self-adjusting frame geometry',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-blue-400 to-blue-600',
-      icon: '🔧'
+      numeral: '01',
     },
     {
       id: 2,
-      title: 'FLEX MATE',
-      subtitle: 'Ultimate flexibility and comfort',
+      title: 'Flex Mate',
+      subtitle: 'Supple balance and all-day comfort',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-green-400 to-green-600',
-      icon: '🤸'
+      numeral: '02',
     },
     {
       id: 3,
-      title: 'BLUE CUT',
-      subtitle: 'Advanced blue light protection',
+      title: 'Blue Cut',
+      subtitle: 'Subtle digital eye-strain filtration',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-purple-400 to-purple-600',
-      icon: '🛡️'
+      numeral: '03',
     },
     {
       id: 4,
-      title: 'STYLE SYNC',
-      subtitle: 'AI-powered style matching',
+      title: 'Style Sync',
+      subtitle: 'Personalized silhouette guidance',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-pink-400 to-pink-600',
-      icon: '✨'
+      numeral: '04',
     },
     {
       id: 5,
-      title: 'LENS TECH',
-      subtitle: 'Revolutionary lens technology',
+      title: 'Lens Tech',
+      subtitle: 'Precision multi-coated optics',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-orange-400 to-orange-600',
-      icon: '🔬'
+      numeral: '05',
     },
     {
       id: 6,
-      title: 'SMART FRAME',
-      subtitle: 'Connected eyewear experience',
+      title: 'Smart Frame',
+      subtitle: 'Discreet connected craftsmanship',
       media_url: '',
-      fallback: 'bg-gradient-to-br from-teal-400 to-teal-600',
-      icon: '📱'
+      numeral: '06',
     }
   ];
 
   const exclusiveItems = exclusiveContent.length > 0 ? exclusiveContent.map((item, index) => ({
     ...item,
-    icon: defaultItems[index]?.icon || '✨',
-    fallback: defaultItems[index]?.fallback || 'bg-gradient-to-br from-blue-400 to-blue-600'
+    numeral: String(index + 1).padStart(2, '0'),
   })) : defaultItems;
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 py-8"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-border/70"
     >
-      <div className="text-center mb-6">
-        <h2 className="text-xl font-bold text-foreground mb-2">
+      <div className="text-center mb-8 sm:mb-10">
+        <p className="section-eyebrow mb-2">House Craft</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-foreground mb-2">
           Exclusively at Lensshine
         </h2>
         <p className="text-muted-foreground text-sm">
-          Get the perfect vision and style
+          Optical innovation available only from our atelier
         </p>
       </div>
 
-      {/* 6-Block Grid Layout */}
-      <div className="grid grid-cols-2 gap-3">
-        {exclusiveItems.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="cursor-pointer"
-          >
-            <div 
-              className={`relative aspect-square rounded-2xl overflow-hidden ${
-                item.media_url ? 'bg-cover bg-center' : item.fallback
-              }`}
-              style={item.media_url ? { backgroundImage: `url(${item.media_url})` } : {}}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+        {exclusiveItems.map((item, index) => {
+          const Icon = icons[index % icons.length];
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="group relative rounded-md overflow-hidden border border-border bg-card hover:border-primary/55 transition-all duration-300"
             >
-              {/* Background Pattern */}
-              <div className="absolute inset-0 bg-black/10" />
-              
-              {/* Content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-white text-center">
-                {/* Icon */}
-                <div className="text-3xl mb-2">
-                  {item.icon}
+              <div
+                className="relative aspect-[4/3] sm:aspect-[5/4] flex flex-col justify-between p-5 sm:p-6 bg-cover bg-center"
+                style={item.media_url ? { backgroundImage: `url(${item.media_url})` } : {}}
+              >
+                {item.media_url && (
+                  <div className="absolute inset-0 bg-[#18130F]/65" />
+                )}
+
+                <div className="relative z-10 flex items-center justify-between">
+                  <div className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+                    item.media_url
+                      ? 'border-[#C7A46B]/60 text-[#D7BA85]'
+                      : 'border-primary/35 bg-secondary/70 text-primary group-hover:bg-primary group-hover:text-primary-foreground'
+                  }`}>
+                    <Icon className="h-4 w-4" strokeWidth={1.6} />
+                  </div>
+                  <span className={`font-serif text-sm tracking-wider ${
+                    item.media_url ? 'text-[#D7BA85]/80' : 'text-muted-foreground/70'
+                  }`}>
+                    {item.numeral}
+                  </span>
                 </div>
-                
-                {/* Title */}
-                <h3 className="font-bold text-sm mb-1">
-                  {item.title}
-                </h3>
-                
-                {/* Description */}
-                <p className="text-xs text-white/80 leading-tight">
-                  {item.subtitle || item.description}
-                </p>
+
+                <div className="relative z-10 mt-6">
+                  <h3 className={`font-serif text-lg sm:text-xl font-medium mb-1 ${
+                    item.media_url ? 'text-[#FAF5EC]' : 'text-foreground'
+                  }`}>
+                    {item.title}
+                  </h3>
+                  <p className={`text-xs leading-relaxed ${
+                    item.media_url ? 'text-[#E8DEC9]/85' : 'text-muted-foreground'
+                  }`}>
+                    {item.subtitle || item.description}
+                  </p>
+                </div>
               </div>
-
-              {/* Hover Glow Effect */}
-              <motion.div
-                whileHover={{ opacity: 1 }}
-                initial={{ opacity: 0 }}
-                className="absolute inset-0 bg-white/20 rounded-2xl"
-              />
-              
-              {/* Corner Accent */}
-              <div className="absolute top-2 right-2 w-3 h-3 bg-white/30 rounded-full" />
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          );
+        })}
       </div>
-
-      {/* Learn More CTA */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.6 }}
-        className="text-center mt-6"
-      >
-        <p className="text-muted-foreground text-sm">
-          Discover innovation that's available only at Lensshine
-        </p>
-      </motion.div>
     </motion.section>
   );
 };

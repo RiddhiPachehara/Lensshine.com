@@ -82,9 +82,9 @@ const Admin = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="bg-white dark:bg-card rounded-lg p-8">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500 mx-auto"></div>
-          <p className="text-center mt-4 text-gray-600 dark:text-gray-400">Verifying admin access...</p>
+        <div className="bg-card border border-border rounded-lg p-8">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+          <p className="text-center mt-4 text-muted-foreground text-sm">Verifying admin access...</p>
         </div>
       </div>
     );
@@ -119,10 +119,10 @@ const Admin = () => {
     <div className="min-h-screen bg-background">
       <div className="w-full h-screen overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-card">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card">
           <div className="flex items-center gap-3">
-            <Settings className="h-6 w-6 text-sky-500" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <Settings className="h-5 w-5 text-primary" />
+            <h2 className="font-serif text-2xl font-medium text-foreground">
               Lensshine Admin
             </h2>
           </div>
@@ -147,10 +147,10 @@ const Admin = () => {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
+                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-sm text-sm text-left transition-colors ${
                       activeTab === tab.id
-                        ? 'bg-sky-500 text-white'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                        ? 'bg-primary text-primary-foreground font-medium'
+                        : 'text-foreground/80 hover:bg-accent'
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -197,7 +197,7 @@ const Admin = () => {
                       className="w-20 h-10"
                     />
                   </div>
-                  <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+                  <Button className="btn-neon rounded-sm text-xs uppercase tracking-[0.14em]">
                     Save Settings
                   </Button>
                 </div>

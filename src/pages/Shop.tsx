@@ -83,83 +83,93 @@ const Shop = () => {
       className="min-h-screen bg-background"
     >
       {/* Search and Filters */}
-      <div className="sticky top-[140px] z-40 bg-background/95 backdrop-blur border-b border-border p-4">
-        {/* Search Bar */}
-        <div className="relative mb-4">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-          <Input
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-muted/50 border-border/50 focus:border-brand-primary"
-          />
-        </div>
+      <div className="sticky top-[84px] md:top-[90px] z-40 bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+          {/* Search Bar */}
+          <div className="relative mb-3">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" strokeWidth={1.6} />
+            <Input
+              placeholder="Search frames, sunglasses, styles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 h-9 bg-card border-border focus-visible:ring-1 focus-visible:ring-primary rounded-sm text-sm"
+            />
+          </div>
 
-        {/* Category Filters */}
-        <div className="flex gap-2 mb-4 overflow-x-auto">
-          {categories.map((category) => (
-            <Button
-              key={category.id}
-              variant={selectedCategory === category.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedCategory(category.id)}
-              className={selectedCategory === category.id ? "btn-neon" : "btn-ghost-neon"}
-            >
-              {category.name}
-            </Button>
-          ))}
-        </div>
+          {/* Category Filters + View Toggle */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-0.5">
+              {categories.map((category) => (
+                <Button
+                  key={category.id}
+                  variant={selectedCategory === category.id ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`h-8 px-3.5 rounded-sm text-xs uppercase tracking-[0.12em] shrink-0 ${
+                    selectedCategory === category.id ? "btn-neon" : "btn-ghost-neon"
+                  }`}
+                >
+                  {category.name}
+                </Button>
+              ))}
+            </div>
 
-        {/* View Toggle */}
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
+            <div className="flex items-center gap-2 shrink-0">
+              <p className="hidden sm:block text-xs text-muted-foreground tabular-nums">
+                {filteredProducts.length} items
+              </p>
+              <div className="flex border border-border rounded-sm overflow-hidden bg-card">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setViewMode('grid')}
+                  className={`h-8 w-8 rounded-none ${viewMode === 'grid' ? 'bg-accent text-primary' : 'text-muted-foreground'}`}
+                  aria-label="Grid view"
+                >
+                  <Grid className="h-3.5 w-3.5" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setViewMode('list')}
+                  className={`h-8 w-8 rounded-none border-l border-border ${viewMode === 'list' ? 'bg-accent text-primary' : 'text-muted-foreground'}`}
+                  aria-label="List view"
+                >
+                  <List className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+            </div>
+          </div>
+          <p className="sm:hidden text-[11px] text-muted-foreground mt-2 tabular-nums">
             {filteredProducts.length} products found
           </p>
-          <div className="flex gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setViewMode('grid')}
-              className={viewMode === 'grid' ? 'text-brand-primary' : 'text-muted-foreground'}
-            >
-              <Grid className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setViewMode('list')}
-              className={viewMode === 'list' ? 'text-brand-primary' : 'text-muted-foreground'}
-            >
-              <List className="h-4 w-4" />
-            </Button>
-          </div>
         </div>
       </div>
 
       {/* Products Grid */}
-      <div className="p-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {Array.from({ length: 8 }).map((_, index) => (
               <div key={index} className="animate-pulse">
-                <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-2xl mb-3"></div>
-                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+                <div className="aspect-square bg-secondary rounded-md mb-3"></div>
+                <div className="h-4 bg-secondary rounded-sm mb-2"></div>
+                <div className="h-3 bg-secondary rounded-sm w-2/3"></div>
               </div>
             ))}
           </div>
         ) : (
-          <div className={`grid gap-4 ${
-            viewMode === 'grid' 
-              ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' 
-              : 'grid-cols-1'
+          <div className={`grid gap-3 sm:gap-5 ${
+            viewMode === 'grid'
+              ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+              : 'grid-cols-1 max-w-3xl'
           }`}>
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
               >
                 <ProductCard product={product} viewMode={viewMode} />
               </motion.div>
@@ -173,10 +183,10 @@ const Shop = () => {
             animate={{ opacity: 1 }}
             className="text-center py-16"
           >
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="font-serif text-2xl font-medium text-foreground mb-2">
               No products found
             </h3>
-            <p className="text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Try adjusting your search or filters
             </p>
           </motion.div>

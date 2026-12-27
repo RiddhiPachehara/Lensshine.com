@@ -340,7 +340,7 @@ const ProductsManager = () => {
         </h3>
         <Button 
           onClick={() => setShowForm(!showForm)}
-          className="bg-sky-500 hover:bg-sky-600 text-white"
+          className="btn-neon rounded-sm"
         >
           <Plus className="h-4 w-4 mr-2" />
           Add Product
@@ -545,7 +545,7 @@ const ProductsManager = () => {
                       <span>₹{product.price}</span>
                       <span>Stock: {product.stock}</span>
                       {product.featured && (
-                        <span className="bg-sky-100 text-sky-700 px-2 py-1 rounded text-xs">Featured</span>
+                        <span className="bg-accent text-foreground border border-primary/30 px-2 py-0.5 rounded-sm text-xs">Featured</span>
                       )}
                     </div>
                   </div>

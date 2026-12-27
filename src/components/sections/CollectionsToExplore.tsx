@@ -1,12 +1,12 @@
-// src/components/CollectionsToExplore.tsx
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const CollectionsToExplore: React.FC = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(2); // default = mobile
+  const [visibleCount, setVisibleCount] = useState(2);
 
-  // Detect screen size for responsive slides (2 mobile / 3 desktop)
   useEffect(() => {
     const updateVisible = () => {
       if (window.innerWidth < 768) {
@@ -20,7 +20,6 @@ const CollectionsToExplore: React.FC = () => {
     return () => window.removeEventListener("resize", updateVisible);
   }, []);
 
-  // Collections data
   const collections = [
     {
       id: 1,
@@ -68,11 +67,10 @@ const CollectionsToExplore: React.FC = () => {
 
   const totalPages = Math.ceil(collections.length / visibleCount);
 
-  // Auto-slide
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalPages);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(timer);
   }, [totalPages]);
 
@@ -83,60 +81,66 @@ const CollectionsToExplore: React.FC = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="px-4 py-8"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Collections to Explore
-      </h2>
+      <div className="text-center mb-8 sm:mb-10">
+        <p className="section-eyebrow mb-2">Curated Editions</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-foreground">
+          Collections to Explore
+        </h2>
+        <div className="vintage-divider mt-3 max-w-[160px] mx-auto">
+          <span className="w-1.5 h-1.5 rotate-45 bg-primary/60 inline-block" />
+        </div>
+      </div>
 
-      <div className="relative overflow-hidden rounded-2xl h-64 flex gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
         {getVisibleCollections().map((collection) => (
           <motion.div
             key={collection.id}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="flex-1 rounded-xl relative overflow-hidden cursor-pointer bg-black"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            onClick={() => navigate("/shop")}
+            className="group relative aspect-[4/5] sm:aspect-[4/3] rounded-md overflow-hidden cursor-pointer border border-border bg-secondary"
           >
-            {/* Image */}
             <img
               src={collection.image}
               alt={collection.title}
-              className="w-full h-full object-cover md:object-contain"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.opacity = "0";
+              }}
             />
 
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#19130E]/85 via-[#19130E]/20 to-transparent" />
 
-            {/* Content */}
-            <div className="absolute inset-0 flex flex-col justify-end p-4 text-white">
-              <h3 className="font-bold text-lg">{collection.title}</h3>
-              <p className="text-sm text-white/80 mt-1">
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-[#FAF5EC]">
+              <h3 className="font-serif text-lg sm:text-xl font-medium leading-tight">
+                {collection.title}
+              </h3>
+              <p className="text-[11px] sm:text-xs text-[#E8DEC9]/85 mt-1 tracking-wide">
                 {collection.subtitle}
               </p>
             </div>
-
-            {/* Hover Effect */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="absolute inset-0 bg-gradient-to-t from-brand-primary/20 to-transparent opacity-0 hover:opacity-100 transition-opacity"
-            />
           </motion.div>
         ))}
       </div>
 
       {/* Slide Indicators */}
-      <div className="flex justify-center mt-4 gap-2">
+      <div className="flex justify-center mt-6 gap-2">
         {Array.from({ length: totalPages }).map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-2 h-2 rounded-full transition-all ${
-              index === currentSlide ? "bg-brand-primary" : "bg-muted"
+            aria-label={`Collection page ${index + 1}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              index === currentSlide
+                ? "w-6 bg-primary"
+                : "w-1.5 bg-border hover:bg-primary/50"
             }`}
           />
         ))}

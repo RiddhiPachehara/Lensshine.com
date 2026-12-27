@@ -175,7 +175,7 @@ const HeroBannerManager = () => {
         </h3>
         <Button 
           onClick={() => setShowForm(!showForm)}
-          className="bg-sky-500 hover:bg-sky-600 text-white"
+          className="btn-neon rounded-sm"
         >
           <Upload className="h-4 w-4 mr-2" />
           Add Banner

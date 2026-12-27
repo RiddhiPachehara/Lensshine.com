@@ -80,8 +80,9 @@ const Checkout = () => {
       transition={{ duration: 0.6 }}
       className="min-h-screen bg-background p-4"
     >
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-2xl font-bold text-foreground mb-8">
+      <div className="max-w-4xl mx-auto px-2 sm:px-0 py-4 sm:py-8">
+        <p className="section-eyebrow mb-1">Order Completion</p>
+        <h1 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-8">
           Checkout
         </h1>
 
@@ -212,7 +213,7 @@ const Checkout = () => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="bg-card rounded-2xl p-6 border border-border h-fit sticky top-4"
+            className="bg-card rounded-md p-6 border border-border h-fit sticky top-20"
           >
             <h3 className="font-semibold text-foreground mb-4">
               Order Summary
@@ -258,7 +259,7 @@ const Checkout = () => {
             <Button
               onClick={handlePayment}
               disabled={isProcessing}
-              className="w-full mt-6 btn-neon shock-pulse"
+              className="w-full mt-6 btn-neon h-11 rounded-sm text-xs uppercase tracking-[0.16em]"
             >
               {isProcessing ? (
                 "Processing..."

@@ -82,11 +82,11 @@ const PrescriptionModal: React.FC<PrescriptionModalProps> = ({ isOpen, onClose, 
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-card rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto border border-border"
+          className="bg-card rounded-lg p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto border border-border shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-foreground">
+            <h2 className="font-serif text-2xl font-medium text-foreground">
               Add Prescription
             </h2>
             <Button
@@ -285,7 +285,7 @@ const PrescriptionModal: React.FC<PrescriptionModalProps> = ({ isOpen, onClose, 
           <Button
             onClick={handleSubmit}
             disabled={isSubmitting || (method === 'upload' && !uploadedFile)}
-            className="w-full mt-6 btn-neon shock-pulse"
+            className="w-full mt-6 btn-neon h-11 rounded-sm text-xs uppercase tracking-[0.16em]"
           >
             {isSubmitting ? (
               "Saving..."

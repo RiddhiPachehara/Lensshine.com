@@ -245,7 +245,7 @@ const SectionContentManager = () => {
         </h3>
         <Button 
           onClick={() => setShowForm(!showForm)}
-          className="bg-sky-500 hover:bg-sky-600 text-white"
+          className="btn-neon rounded-sm"
         >
           <Upload className="h-4 w-4 mr-2" />
           Add Content
@@ -415,7 +415,7 @@ const SectionContentManager = () => {
                       </div>
                       <div className="text-sm">
                         {content.link_url && (
-                          <p className="text-sky-500 truncate">{content.link_url}</p>
+                          <p className="text-primary truncate">{content.link_url}</p>
                         )}
                         {content.product_id && (
                           <p className="text-green-600">Linked to product</p>

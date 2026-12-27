@@ -24,10 +24,9 @@ const defaultKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 export const SUPABASE_URL = sanitizeSupabaseUrl(rawEnvUrl) || defaultUrl;
 export const SUPABASE_PUBLISHABLE_KEY = sanitizeSupabaseKey(rawEnvKey) || defaultKey;
 
-// Helper to determine if the configured URL is the inactive Lovable placeholder
+// Helper to determine if the configured URL is an unconfigured placeholder
 export const isPlaceholderSupabaseUrl = (url: string = SUPABASE_URL): boolean => {
   return (
-    url.includes("lkrmmmfglubxgmoxphjb.supabase.co") ||
     url.includes("your-project-id.supabase.co") ||
     url.includes("[supabase-project]")
   );

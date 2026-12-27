@@ -143,14 +143,14 @@ const Account = () => {
       >
         <div className="max-w-md w-full">
           {/* Header Card */}
-          <div className="bg-card border border-border/80 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-            <div className="absolute -top-16 -right-16 w-36 h-36 bg-brand-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-card border border-border rounded-lg p-6 sm:p-8 shadow-sm relative overflow-hidden">
+            <div className="absolute -top-16 -right-16 w-36 h-36 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-primary/10 text-brand-primary mb-3.5 ring-2 ring-brand-primary/20">
-                <User className="h-7 w-7" />
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary text-primary mb-3.5 border border-primary/30">
+                <User className="h-5 w-5" strokeWidth={1.6} />
               </div>
-              <h1 className="text-2xl font-bold text-foreground">
+              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
                 Lensshine Account
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-xs mx-auto">
@@ -240,7 +240,7 @@ const Account = () => {
               <Button
                 type="submit"
                 disabled={authSubmitting}
-                className="w-full btn-neon h-11 text-sm font-semibold rounded-xl mt-2"
+                className="w-full btn-neon h-11 text-xs uppercase tracking-[0.16em] rounded-sm mt-2"
               >
                 {authSubmitting ? 'Processing...' : authMode === 'signup' ? 'Create Account' : 'Sign In'}
               </Button>
@@ -283,7 +283,7 @@ const Account = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="bg-card rounded-2xl p-4 sm:p-6 border border-border mb-6 sm:mb-8 shadow-sm"
+          className="bg-card rounded-lg p-4 sm:p-6 border border-border mb-6 sm:mb-8 shadow-sm"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
@@ -296,7 +296,7 @@ const Account = () => {
               
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-xl sm:text-2xl font-bold text-foreground truncate">
+                  <h1 className="font-serif text-xl sm:text-2xl font-medium text-foreground truncate">
                     {displayName}
                   </h1>
                   {profile?.is_admin && (

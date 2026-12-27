@@ -127,7 +127,7 @@ const InstagramReelsManager = () => {
         </h3>
         <Button 
           onClick={() => setShowForm(!showForm)}
-          className="bg-sky-500 hover:bg-sky-600 text-white"
+          className="btn-neon rounded-sm"
         >
           <Plus className="h-4 w-4 mr-2" />
           Add Reel
@@ -213,7 +213,7 @@ const InstagramReelsManager = () => {
                     href={reel.instagram_url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sky-500 hover:text-sky-600 text-sm"
+                    className="inline-flex items-center gap-1 text-primary hover:opacity-80 text-sm"
                   >
                     View Reel <ExternalLink className="h-3 w-3" />
                   </a>

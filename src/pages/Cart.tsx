@@ -12,7 +12,7 @@ const Cart = () => {
       name: 'PILOT Golden & Black',
       price: 349,
       quantity: 1,
-      image: 'bg-gradient-to-br from-yellow-600 to-orange-600',
+      image: 'bg-gradient-to-br from-[#6B5030] to-[#261B12]',
       prescription: true
     },
     {
@@ -20,7 +20,7 @@ const Cart = () => {
       name: 'Classic Aviator',
       price: 299,
       quantity: 2,
-      image: 'bg-gradient-to-br from-blue-500 to-teal-600',
+      image: 'bg-gradient-to-br from-[#3C3026] to-[#1C1611]',
       prescription: false
     }
   ]);
@@ -58,8 +58,9 @@ const Cart = () => {
       transition={{ duration: 0.6 }}
       className="min-h-screen bg-background p-4"
     >
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold text-foreground mb-6">
+      <div className="max-w-2xl mx-auto px-2 sm:px-0 py-4 sm:py-8">
+        <p className="section-eyebrow mb-1">Your Selection</p>
+        <h1 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-6">
           Shopping Cart
         </h1>
 
@@ -93,7 +94,7 @@ const Cart = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card rounded-2xl p-4 border border-border"
+                  className="bg-card rounded-md p-4 border border-border"
                 >
                   <div className="flex gap-4">
                     {/* Product Image */}
@@ -157,7 +158,7 @@ const Cart = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-card rounded-2xl p-6 border border-border"
+              className="bg-card rounded-md p-6 border border-border"
             >
               <h3 className="font-semibold text-foreground mb-4">
                 Order Summary
@@ -186,9 +187,9 @@ const Cart = () => {
                 </div>
               </div>
 
-            <Button 
+            <Button
               onClick={() => window.location.href = '/checkout'}
-              className="w-full mt-6 btn-neon shock-pulse"
+              className="w-full mt-6 btn-neon h-11 rounded-sm text-xs uppercase tracking-[0.16em]"
             >
               Proceed to Checkout
             </Button>

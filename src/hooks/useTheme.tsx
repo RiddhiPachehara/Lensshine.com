@@ -22,20 +22,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
-    
-    // Update CSS custom properties for better dark mode support
-    if (theme === 'dark') {
-      root.style.setProperty('--background', '0 0% 3.9%');
-      root.style.setProperty('--foreground', '0 0% 98%');
-      root.style.setProperty('--card', '0 0% 3.9%');
-      root.style.setProperty('--card-foreground', '0 0% 98%');
-    } else {
-      root.style.setProperty('--background', '0 0% 100%');
-      root.style.setProperty('--foreground', '0 0% 3.9%');
-      root.style.setProperty('--card', '0 0% 100%');
-      root.style.setProperty('--card-foreground', '0 0% 3.9%');
-    }
-    
     localStorage.setItem('lensshine-theme', theme);
   }, [theme]);
 

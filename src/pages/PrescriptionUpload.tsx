@@ -143,7 +143,8 @@ const PrescriptionUpload = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+          <p className="section-eyebrow mb-1.5">Optical Studio</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-2">
             Upload Prescription
           </h1>
           <p className="text-muted-foreground">
@@ -156,9 +157,9 @@ const PrescriptionUpload = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-card rounded-2xl p-6 border border-border mb-6"
+          className="bg-card rounded-md p-6 border border-border mb-6"
         >
-          <h3 className="font-semibold text-foreground mb-4">
+          <h3 className="font-serif text-lg font-medium text-foreground mb-4">
             Choose Upload Method
           </h3>
           
@@ -390,7 +391,7 @@ const PrescriptionUpload = () => {
           <Button
             onClick={handleSubmit}
             disabled={isUploading || (uploadMethod === 'file' && !uploadedFile)}
-            className="w-full btn-neon shock-pulse"
+            className="w-full btn-neon h-11 rounded-sm text-xs uppercase tracking-[0.16em]"
           >
             {isUploading ? (
               "Uploading..."

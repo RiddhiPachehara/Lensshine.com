@@ -46,76 +46,85 @@ const MovingProductRows = () => {
     },
   ];
 
-  const ProductCard = ({ product, className = "" }: { product: any, className?: string }) => (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      className={`product-card bg-card rounded-2xl p-4 min-w-[200px] mx-2 ${className}`}
+  const reversedProducts = [...products].reverse();
+
+  const ProductCard = ({ product }: { product: any }) => (
+    <div
+      onClick={() => navigate(`/product/${product.id}`)}
+      className="group product-card rounded-md p-3 w-[195px] sm:w-[220px] shrink-0 mx-2 cursor-pointer"
     >
-      <div className="relative overflow-hidden rounded-xl mb-3">
+      <div className="relative overflow-hidden rounded-sm mb-3 bg-secondary aspect-[4/3]">
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-40 object-cover"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <div className="flex gap-2">
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => navigate(`/product/${product.id}`)}
-              className="text-white hover:text-sky-400 bg-white/20 backdrop-blur"
-            >
-              <Eye className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => navigate('/cart')}
-              className="text-white hover:text-sky-400 bg-white/20 backdrop-blur"
-            >
-              <ShoppingCart className="h-4 w-4" />
-            </Button>
-          </div>
+        <div className="absolute inset-0 bg-[#19130E]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/product/${product.id}`);
+            }}
+            className="h-9 w-9 rounded-full bg-[#FAF5EC]/90 text-[#281C15] hover:bg-[#FAF5EC]"
+            aria-label={`View ${product.name}`}
+          >
+            <Eye className="h-4 w-4" strokeWidth={1.6} />
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate('/cart');
+            }}
+            className="h-9 w-9 rounded-full bg-[#FAF5EC]/90 text-[#281C15] hover:bg-[#FAF5EC]"
+            aria-label="Go to cart"
+          >
+            <ShoppingCart className="h-4 w-4" strokeWidth={1.6} />
+          </Button>
         </div>
       </div>
-      
-      <h4 className="font-semibold text-foreground mb-1 line-clamp-1">{product.name}</h4>
-      <p className="text-sky-600 dark:text-sky-400 font-bold">{product.price}</p>
-    </motion.div>
+
+      <h4 className="font-serif text-base font-medium text-foreground truncate">{product.name}</h4>
+      <p className="text-primary text-sm font-medium tabular-nums mt-0.5">{product.price}</p>
+    </div>
   );
 
   return (
-    <section className="py-16 bg-background overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 mb-8">
+    <section className="py-12 sm:py-16 bg-secondary/45 border-y border-border/70 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <p className="section-eyebrow mb-2">Most Sought After</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-foreground mb-2">
             Trending Now
           </h2>
-          <p className="text-muted-foreground text-lg mb-8">
-            Discover our most popular eyewear collections
+          <p className="text-muted-foreground text-sm max-w-md mx-auto">
+            Refined silhouettes favored by our patrons this season
           </p>
         </motion.div>
       </div>
 
-      {/* First Row - Left to Right */}
-      <div className="relative mb-8">
-        <div className="flex whitespace-nowrap animate-marquee-left">
+      {/* First Row */}
+      <div className="relative mb-5 flex">
+        <div className="flex shrink-0 marquee-left">
           {[...products, ...products].map((product, index) => (
             <ProductCard key={`left-${index}`} product={product} />
           ))}
         </div>
       </div>
 
-      {/* Second Row - Right to Left */}
-      <div className="relative">
-        <div className="flex whitespace-nowrap animate-marquee-right">
-          {[...products.reverse(), ...products].map((product, index) => (
+      {/* Second Row */}
+      <div className="relative flex">
+        <div className="flex shrink-0 marquee-right">
+          {[...reversedProducts, ...reversedProducts].map((product, index) => (
             <ProductCard key={`right-${index}`} product={product} />
           ))}
         </div>
