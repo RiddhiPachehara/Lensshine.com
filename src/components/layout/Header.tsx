@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sheet';
 
 import { useAuth } from '@/hooks/useAuth';
+import { useCart } from '@/hooks/useCart';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const Header = () => {
@@ -24,13 +25,14 @@ const Header = () => {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { theme, toggleTheme } = useTheme();
   const { user, profile, openAuthModal } = useAuth();
+  const { totalItems } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
 
   const navItems = [
-    { label: 'Home', href: '/' },
-    { label: '@699', href: '/shop?category=voyage' },
-    { label: 'Bomb Frames', href: '/shop?category=eyejack' },
+    { label: "Men's Eyewear", href: '/shop?audience=men' },
+    { label: "Women's Eyewear", href: '/shop?audience=women' },
+    { label: "Kids' Eyewear", href: '/shop?audience=kids' },
   ];
 
   const drawerExtraLinks = [
@@ -73,11 +75,10 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-        isScrolled
+      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${isScrolled
           ? 'bg-background/95 backdrop-blur-md border-border shadow-sm'
           : 'bg-background border-border/80'
-      }`}
+        }`}
     >
       {/* Primary Compact Single Row */}
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 px-3 sm:px-5 lg:px-8 h-[52px] md:h-[58px]">
@@ -119,11 +120,10 @@ const Header = () => {
                   <SheetClose asChild key={item.href}>
                     <Link
                       to={item.href}
-                      className={`block px-3 py-2.5 rounded-md text-sm tracking-wide transition-colors ${
-                        isActiveNav(item.href)
+                      className={`block px-3 py-2.5 rounded-md text-sm tracking-wide transition-colors ${isActiveNav(item.href)
                           ? 'bg-accent text-foreground font-medium border-l-2 border-primary'
                           : 'text-foreground/85 hover:bg-accent/60 hover:text-foreground'
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </Link>
@@ -199,11 +199,10 @@ const Header = () => {
             <Link
               key={item.href}
               to={item.href}
-              className={`relative py-1 text-[12px] lg:text-[13px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${
-                isActiveNav(item.href)
+              className={`relative py-1 text-[12px] lg:text-[13px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${isActiveNav(item.href)
                   ? 'text-primary font-medium'
                   : 'text-foreground/80 hover:text-primary'
-              }`}
+                }`}
             >
               {item.label}
               {isActiveNav(item.href) && (
@@ -227,11 +226,10 @@ const Header = () => {
             variant="ghost"
             size="icon"
             onClick={() => setIsSearchOpen((prev) => !prev)}
-            className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0 transition-colors ${
-              isSearchOpen
+            className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0 transition-colors ${isSearchOpen
                 ? 'text-primary bg-accent/70'
                 : 'text-foreground hover:text-primary hover:bg-accent/60'
-            }`}
+              }`}
             aria-label={isSearchOpen ? 'Close search' : 'Search products'}
             title="Search"
           >
@@ -309,13 +307,30 @@ const Header = () => {
             title="Cart"
           >
             <ShoppingCart className="h-[17px] w-[17px]" strokeWidth={1.65} />
-            <span className="absolute top-0.5 right-0.5 bg-primary text-primary-foreground text-[10px] font-semibold rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center leading-none tabular-nums">
-              2
-            </span>
+            {totalItems > 0 && (
+              <span className="absolute top-0.5 right-0.5 bg-primary text-primary-foreground text-[10px] font-semibold rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center leading-none tabular-nums">
+                {totalItems}
+              </span>
+            )}
           </Button>
         </div>
       </div>
 
+      {/* Mobile Ultra-Slim Secondary Nav Strip (keeps Home, @699, Bomb Frames directly accessible) */}
+      <nav className="md:hidden flex items-center justify-center gap-6 h-8 px-3 border-t border-border/60 bg-secondary/35">
+        {navItems.map((item) => (
+          <Link
+            key={item.href}
+            to={item.href}
+            className={`text-[11px] uppercase tracking-[0.13em] whitespace-nowrap transition-colors ${isActiveNav(item.href)
+                ? 'text-primary font-semibold'
+                : 'text-foreground/75 hover:text-primary'
+              }`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
       {/* Transparent Antique-Gold Announcement Ticker */}
       <div
         role="region"

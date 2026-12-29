@@ -10,6 +10,7 @@ import HeroBannerManager from '@/components/admin/HeroBannerManager';
 import InstagramReelsManager from '@/components/admin/InstagramReelsManager';
 import SectionContentManager from '@/components/admin/SectionContentManager';
 import ProductsManager from '@/components/admin/ProductsManager';
+import OrdersManager from '@/components/admin/OrdersManager';
 
 const Admin = () => {
   const { toast } = useToast();
@@ -217,18 +218,7 @@ const Admin = () => {
               </div>
             )}
 
-            {activeTab === 'orders' && (
-              <div>
-                <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
-                  Order Management
-                </h3>
-                <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Order management features will be implemented here.
-                  </p>
-                </div>
-              </div>
-            )}
+            {activeTab === 'orders' && <OrdersManager />}
 
             {activeTab === 'analytics' && (
               <div>

@@ -271,7 +271,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <div className="text-center text-xs text-muted-foreground border-t border-border/80 pt-6 tracking-wide">
-            © 2024{' '}
+            © 1972{' '}
             <span
               className="cursor-pointer hover:text-primary transition-colors font-medium px-0.5"
               onClick={handleAdminTrigger}

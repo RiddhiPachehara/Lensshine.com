@@ -4,6 +4,9 @@ import { Star, Heart, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
+import { useCart } from '@/hooks/useCart';
+import { formatINR } from '@/lib/currency';
+import { getProductStock, isProductInStock } from '@/lib/product';
 
 interface Product {
   id: string;
@@ -12,6 +15,8 @@ interface Product {
   originalPrice?: number;
   image: string;
   category: string;
+  stock?: number | null;
+  inStock?: boolean;
   rating: number;
   reviews: number;
 }
@@ -23,12 +28,31 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' }) => {
   const navigate = useNavigate();
+  const { addItem } = useCart();
+
+  const stock = getProductStock(product);
+  const inStock = isProductInStock(product);
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
 
   const handleProductClick = () => {
     navigate(`/product/${product.id}`);
+  };
+
+  const handleAddToCart = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!inStock) return;
+    await addItem(
+      {
+        productId: product.id,
+        name: product.name,
+        price: Number(product.price) || 0,
+        image: product.image,
+        maxStock: stock,
+      },
+      1
+    );
   };
 
   if (viewMode === 'list') {
@@ -43,13 +67,17 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover ${!inStock ? 'opacity-60' : ''}`}
             />
-            {discount > 0 && (
+            {!inStock ? (
+              <Badge className="absolute top-1.5 left-1.5 bg-destructive text-destructive-foreground text-[9px] uppercase tracking-wider rounded-sm px-1.5 py-0.5">
+                Out of Stock
+              </Badge>
+            ) : discount > 0 ? (
               <Badge className="absolute top-1.5 left-1.5 bg-[#1C1611]/90 text-[#FAF5EC] border border-[#C7A46B]/40 text-[10px] tracking-wider rounded-sm px-1.5 py-0.5 hover:bg-[#1C1611]">
                 {discount}% OFF
               </Badge>
-            )}
+            ) : null}
           </div>
 
           <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -58,7 +86,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
                 {product.name}
               </h3>
 
-              <div className="flex items-center gap-1 mb-2">
+              <div className="flex items-center gap-2 mb-2">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <Star
@@ -74,24 +102,36 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
                 <span className="text-[11px] text-muted-foreground tabular-nums">
                   ({product.reviews})
                 </span>
+                <span
+                  className={`text-[10px] uppercase tracking-wider font-medium ${
+                    inStock ? 'text-emerald-700 dark:text-emerald-400' : 'text-destructive'
+                  }`}
+                >
+                  {inStock ? 'In Stock' : 'Out of Stock'}
+                </span>
               </div>
 
               <div className="flex items-baseline gap-2 mb-3">
                 <span className="text-lg font-semibold text-foreground tabular-nums">
-                  ${product.price}
+                  {formatINR(product.price)}
                 </span>
                 {product.originalPrice && (
                   <span className="text-xs text-muted-foreground line-through tabular-nums">
-                    ${product.originalPrice}
+                    {formatINR(product.originalPrice)}
                   </span>
                 )}
               </div>
             </div>
 
             <div className="flex gap-2">
-              <Button size="sm" className="btn-neon flex-1 h-8 rounded-sm text-[11px] uppercase tracking-[0.12em]">
+              <Button
+                size="sm"
+                disabled={!inStock}
+                onClick={handleAddToCart}
+                className="btn-neon flex-1 h-8 rounded-sm text-[11px] uppercase tracking-[0.12em] disabled:opacity-50"
+              >
                 <ShoppingCart className="h-3 w-3 mr-1.5" />
-                Add to Bag
+                {inStock ? 'Add to Cart' : 'Out of Stock'}
               </Button>
               <Button
                 variant="outline"
@@ -119,14 +159,18 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${!inStock ? 'opacity-65' : ''}`}
         />
 
-        {discount > 0 && (
+        {!inStock ? (
+          <Badge className="absolute top-2.5 left-2.5 bg-destructive text-destructive-foreground text-[10px] tracking-[0.12em] uppercase rounded-sm px-2 py-0.5 z-10">
+            Out of Stock
+          </Badge>
+        ) : discount > 0 ? (
           <Badge className="absolute top-2.5 left-2.5 bg-[#1C1611]/90 text-[#FAF5EC] border border-[#C7A46B]/40 text-[10px] tracking-[0.12em] uppercase rounded-sm px-2 py-0.5 z-10 hover:bg-[#1C1611]">
             {discount}% OFF
           </Badge>
-        )}
+        ) : null}
 
         <Button
           variant="ghost"
@@ -139,9 +183,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
         </Button>
 
         <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-[#16110D]/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
-          <Button size="sm" className="w-full btn-neon h-8 rounded-sm text-[11px] uppercase tracking-[0.12em]">
+          <Button
+            size="sm"
+            disabled={!inStock}
+            onClick={handleAddToCart}
+            className="w-full btn-neon h-8 rounded-sm text-[11px] uppercase tracking-[0.12em] disabled:opacity-60"
+          >
             <ShoppingCart className="h-3 w-3 mr-1.5" />
-            Quick Add
+            {inStock ? 'Quick Add' : 'Out of Stock'}
           </Button>
         </div>
       </div>
@@ -152,32 +201,41 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' })
             {product.name}
           </h3>
 
-          <div className="flex items-center gap-1 mb-2.5">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-3 w-3 ${
-                    i < Math.floor(product.rating)
-                      ? 'text-primary fill-current'
-                      : 'text-border'
-                  }`}
-                />
-              ))}
+          <div className="flex items-center justify-between gap-1 mb-2.5">
+            <div className="flex items-center gap-1">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`h-3 w-3 ${
+                      i < Math.floor(product.rating)
+                        ? 'text-primary fill-current'
+                        : 'text-border'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] text-muted-foreground tabular-nums">
+                ({product.reviews})
+              </span>
             </div>
-            <span className="text-[11px] text-muted-foreground tabular-nums">
-              ({product.reviews})
+            <span
+              className={`text-[10px] uppercase tracking-wider font-medium ${
+                inStock ? 'text-emerald-700 dark:text-emerald-400' : 'text-destructive'
+              }`}
+            >
+              {inStock ? 'In Stock' : 'Out of Stock'}
             </span>
           </div>
         </div>
 
         <div className="flex items-baseline gap-2">
           <span className="text-base sm:text-lg font-semibold text-foreground tabular-nums">
-            ${product.price}
+            {formatINR(product.price)}
           </span>
           {product.originalPrice && (
             <span className="text-xs text-muted-foreground line-through tabular-nums">
-              ${product.originalPrice}
+              {formatINR(product.originalPrice)}
             </span>
           )}
         </div>

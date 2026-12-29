@@ -4,6 +4,8 @@ import { Star, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { formatINR } from '@/lib/currency';
+import { getProductStock, isProductInStock } from '@/lib/product';
 
 const MostLoved = () => {
   const navigate = useNavigate();
@@ -34,9 +36,11 @@ const MostLoved = () => {
           description: data.description || 'Premium eyewear',
           rating: 4.8,
           reviews: 847,
-          price: `₹${data.price}`,
-          originalPrice: `₹${Math.round(data.price * 1.25)}`,
+          price: formatINR(data.price),
+          originalPrice: formatINR(Math.round(data.price * 1.25)),
           discount: '20% OFF',
+          stock: getProductStock(data),
+          inStock: isProductInStock(data),
           image: sortedImages[0]?.path || 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600',
           isLimited: true
         });
@@ -52,9 +56,11 @@ const MostLoved = () => {
     description: 'Golden & Black Round Eyeglasses',
     rating: 4.8,
     reviews: 847,
-    price: '₹349',
-    originalPrice: '₹449',
+    price: formatINR(349),
+    originalPrice: formatINR(449),
     discount: '22% OFF',
+    stock: 10,
+    inStock: true,
     image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600',
     isLimited: true
   };
@@ -138,8 +144,8 @@ const MostLoved = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <Button className="btn-neon flex-1 h-11 rounded-sm text-xs uppercase tracking-[0.16em]">
-              Buy Now
+            <Button className="btn-neon flex-1 h-11 rounded-sm text-xs uppercase tracking-[0.16em]" disabled={!product.inStock}>
+              {product.inStock ? 'Buy Now' : 'Out of Stock'}
             </Button>
             <Button
               variant="outline"

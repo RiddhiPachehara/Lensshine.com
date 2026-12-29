@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 const Hero = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [banners, setBanners] = useState<any[]>([]);
 
@@ -86,7 +88,7 @@ const Hero = () => {
   return (
     <section className="relative h-[74vh] min-h-[480px] max-h-[680px] w-full overflow-hidden bg-[#1A1512]">
       {/* Background Slider */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 pointer-events-none">
         {slides.map((slide, index) => (
           <motion.div
             key={slide.id}
@@ -96,14 +98,14 @@ const Hero = () => {
               scale: index === currentSlide ? 1 : 1.03,
             }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className={`absolute inset-0 ${slide.image_url
+            className={`absolute inset-0 pointer-events-none ${slide.image_url
               ? 'bg-cover bg-center'
               : `bg-gradient-to-br ${slide.bgColor}`
             }`}
             style={slide.image_url ? { backgroundImage: `url(${slide.image_url})` } : {}}
           >
             {/* Subtle vintage vignette for crisp legibility over photography */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/80 via-[#14100D]/35 to-[#14100D]/25" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/80 via-[#14100D]/35 to-[#14100D]/25 pointer-events-none" />
           </motion.div>
         ))}
       </div>
@@ -112,7 +114,7 @@ const Hero = () => {
       <div className="hidden sm:block absolute inset-4 md:inset-6 border border-[#C7A46B]/25 pointer-events-none z-10" />
 
       {/* Hero Content */}
-      <div className="relative z-20 flex flex-col items-center justify-center h-full px-6 text-center text-[#F6EFE2]">
+      <div className="relative z-30 flex flex-col items-center justify-center h-full px-6 text-center text-[#F6EFE2]">
         <motion.div
           key={currentSlide}
           initial={{ y: 20, opacity: 0 }}
@@ -147,17 +149,35 @@ const Hero = () => {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 relative z-30 pointer-events-auto">
             <Button
-              className="bg-[#C7A46B] hover:bg-[#D4B580] text-[#1C1611] border border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-semibold w-full sm:w-auto transition-colors"
-              onClick={() => window.location.href = '/shop'}
+              type="button"
+              className="bg-[#C7A46B] hover:bg-[#D4B580] text-[#1C1611] border border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-semibold w-full sm:w-auto transition-colors cursor-pointer"
+              onClick={() => {
+                const target = (slides[currentSlide] as any).link_url?.trim();
+                if (target && /^https?:\/\//i.test(target)) {
+                  window.open(target, '_blank', 'noopener,noreferrer');
+                } else if (target) {
+                  navigate(target);
+                } else {
+                  navigate('/shop');
+                }
+              }}
             >
               Shop Collection
             </Button>
             <Button
+              type="button"
               variant="outline"
-              className="bg-transparent hover:bg-[#F6EFE2]/10 text-[#FAF5EC] border border-[#FAF5EC]/50 hover:border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-medium w-full sm:w-auto transition-colors"
-              onClick={() => window.location.href = '/shop'}
+              className="bg-transparent hover:bg-[#F6EFE2]/10 text-[#FAF5EC] border border-[#FAF5EC]/50 hover:border-[#C7A46B] rounded-sm px-8 h-11 text-xs uppercase tracking-[0.18em] font-medium w-full sm:w-auto transition-colors cursor-pointer"
+              onClick={() => {
+                const el = document.getElementById('collections-section');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                  navigate('/shop');
+                }
+              }}
             >
               Explore Lookbook
             </Button>
@@ -167,26 +187,28 @@ const Hero = () => {
 
       {/* Navigation Arrows */}
       <Button
+        type="button"
         variant="ghost"
         size="icon"
         onClick={prevSlide}
-        className="hidden sm:flex absolute left-6 md:left-9 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
+        className="hidden sm:flex absolute left-6 md:left-9 top-1/2 -translate-y-1/2 z-30 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
         aria-label="Previous slide"
       >
         <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
       </Button>
       <Button
+        type="button"
         variant="ghost"
         size="icon"
         onClick={nextSlide}
-        className="hidden sm:flex absolute right-6 md:right-9 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
+        className="hidden sm:flex absolute right-6 md:right-9 top-1/2 -translate-y-1/2 z-30 h-10 w-10 rounded-full border border-[#F6EFE2]/25 bg-[#14100D]/25 text-[#F6EFE2] hover:bg-[#14100D]/55 hover:border-[#C7A46B]/70 hover:text-[#D7BA85]"
         aria-label="Next slide"
       >
         <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
       </Button>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-6 sm:bottom-9 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+      <div className="absolute bottom-6 sm:bottom-9 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
         {slides.map((_, index) => (
           <button
             key={index}

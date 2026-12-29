@@ -4,6 +4,7 @@ import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { formatINR } from '@/lib/currency';
 
 const FeaturedProducts = () => {
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ const FeaturedProducts = () => {
         description: product.description,
         media_url: firstImage,
         media_type: 'image',
-        price: `₹${product.price}`,
+        price: formatINR(product.price),
         link_url: `/product/${product.id}`
       };
     })
@@ -86,7 +87,7 @@ const FeaturedProducts = () => {
       description: 'Premium eyeglasses with advanced features',
       media_url: '',
       fallbackImage: 'bg-gradient-to-br from-[#3D2F24] to-[#1E1712]',
-      price: '₹299'
+      price: formatINR(299)
     },
     {
       id: 2,
@@ -94,7 +95,7 @@ const FeaturedProducts = () => {
       description: 'Executive frames with timeless presence',
       media_url: '',
       fallbackImage: 'bg-gradient-to-br from-[#2B2622] to-[#14110F]',
-      price: '₹399'
+      price: formatINR(399)
     }
   ];
 

@@ -61,7 +61,13 @@ const EyeglassesSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: index * 0.06 }}
-            onClick={() => navigate('/shop?category=eyeglasses')}
+            onClick={() =>
+              navigate(
+                category.id === 'essentials'
+                  ? '/shop?category=eyeglasses'
+                  : `/shop?audience=${category.id}&category=eyeglasses`
+              )
+            }
             className="group cursor-pointer text-center"
           >
             <div className="aspect-square max-w-[160px] rounded-full overflow-hidden mb-3 mx-auto border border-border bg-secondary p-1 transition-all duration-300 group-hover:border-primary group-hover:shadow-md">

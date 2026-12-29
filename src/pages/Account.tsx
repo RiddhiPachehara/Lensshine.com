@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { formatINR } from '@/lib/currency';
 import { EditProfileModal } from '@/components/modals/EditProfileModal';
 import { useNavigate } from 'react-router-dom';
 
@@ -370,11 +371,14 @@ const Account = () => {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs sm:text-sm font-medium text-green-500">
-                        {order.status || 'Processing'}
+                      <p className="text-xs sm:text-sm font-medium text-foreground">
+                        {order.status || 'Pending'}
                       </p>
-                      <p className="text-base sm:text-lg font-bold text-foreground">
-                        ${order.total_amount || 0}
+                      <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                        Payment: {order.payment_status === 'paid' || order.shipping_address?.payment_status === 'Paid' ? 'Paid' : 'Pending / Unpaid'}
+                      </p>
+                      <p className="text-base sm:text-lg font-bold text-foreground tabular-nums mt-0.5">
+                        {formatINR(order.total_amount || 0)}
                       </p>
                     </div>
                   </div>
@@ -384,7 +388,7 @@ const Account = () => {
                       {order.order_items.map((item: any, iIndex: number) => (
                         <div key={iIndex} className="flex justify-between items-center text-xs sm:text-sm">
                           <span className="text-foreground">{item.products?.name || 'Eyewear Frame'} (x{item.quantity})</span>
-                          <span className="font-medium">${item.price}</span>
+                          <span className="font-medium tabular-nums">{formatINR(item.price)}</span>
                         </div>
                       ))}
                     </div>
@@ -490,7 +494,7 @@ const Account = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                         <div className="absolute bottom-4 left-4 right-4 text-white">
                           <h3 className="font-semibold text-sm sm:text-base mb-0.5">{product?.name || 'Eyewear Frame'}</h3>
-                          <p className="text-xs sm:text-sm font-medium">${product?.price || 0}</p>
+                          <p className="text-xs sm:text-sm font-medium tabular-nums">{formatINR(product?.price || 0)}</p>
                         </div>
                       </div>
                       <div className="p-3.5 sm:p-4">
