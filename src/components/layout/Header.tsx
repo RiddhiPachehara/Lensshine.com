@@ -294,21 +294,6 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Ultra-Slim Secondary Nav Strip (keeps Home, @699, Bomb Frames directly accessible) */}
-      <nav className="md:hidden flex items-center justify-center gap-6 h-8 px-3 border-t border-border/60 bg-secondary/35">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            to={item.href}
-            className={`text-[11px] uppercase tracking-[0.13em] whitespace-nowrap transition-colors ${isActiveNav(item.href)
-              ? 'text-primary font-semibold'
-              : 'text-foreground/75 hover:text-primary'
-              }`}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
       {/* Transparent Antique-Gold Announcement Ticker */}
       <div
         role="region"
