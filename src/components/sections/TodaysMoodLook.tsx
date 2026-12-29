@@ -108,11 +108,10 @@ const SpotlightCarousel: React.FC<SpotlightCarouselProps> = ({
                 zIndex: isCenter ? 20 : 10,
                 transformPerspective: 900,
               }}
-              className={`group absolute w-[190px] sm:w-[235px] md:w-[275px] aspect-[3/4] rounded-[28px_10px_28px_10px] overflow-hidden bg-[#221C17] border transition-colors duration-500 text-left focus:outline-none ${
-                isCenter
-                  ? 'border-[#C7A46B]/80 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.75)] cursor-pointer'
-                  : 'border-[#C7A46B]/25 shadow-md hover:opacity-80 cursor-pointer'
-              }`}
+              className={`group absolute w-[190px] sm:w-[235px] md:w-[275px] aspect-[3/4] rounded-[28px_10px_28px_10px] overflow-hidden bg-[#221C17] border transition-colors duration-500 text-left focus:outline-none ${isCenter
+                ? 'border-[#C7A46B]/80 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.75)] cursor-pointer'
+                : 'border-[#C7A46B]/25 shadow-md hover:opacity-80 cursor-pointer'
+                }`}
               aria-label={isCenter ? `Explore ${look.label}` : `Focus ${look.label}`}
             >
               <img
@@ -125,16 +124,14 @@ const SpotlightCarousel: React.FC<SpotlightCarouselProps> = ({
 
               {/* Subtle Editorial Scrim */}
               <div
-                className={`absolute inset-0 transition-opacity duration-500 bg-gradient-to-t from-[#130F0C]/90 via-[#130F0C]/15 to-transparent ${
-                  isCenter ? 'opacity-100' : 'opacity-75'
-                }`}
+                className={`absolute inset-0 transition-opacity duration-500 bg-gradient-to-t from-[#130F0C]/90 via-[#130F0C]/15 to-transparent ${isCenter ? 'opacity-100' : 'opacity-75'
+                  }`}
               />
 
               {/* Corner Numeral */}
               <span
-                className={`absolute top-3.5 right-4 font-serif text-xs tracking-[0.2em] transition-opacity duration-500 ${
-                  isCenter ? 'text-[#D7BA85] opacity-100' : 'text-[#E8DEC9]/60 opacity-0'
-                }`}
+                className={`absolute top-3.5 right-4 font-serif text-xs tracking-[0.2em] transition-opacity duration-500 ${isCenter ? 'text-[#D7BA85] opacity-100' : 'text-[#E8DEC9]/60 opacity-0'
+                  }`}
               >
                 0{index + 1} / 0{looks.length}
               </span>
@@ -142,18 +139,16 @@ const SpotlightCarousel: React.FC<SpotlightCarouselProps> = ({
               {/* Label */}
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-center">
                 <p
-                  className={`font-serif tracking-wide transition-all duration-500 ${
-                    isCenter
-                      ? 'text-lg sm:text-xl text-[#FAF5EC] translate-y-0'
-                      : 'text-sm sm:text-base text-[#E8DEC9]/80 translate-y-1'
-                  }`}
+                  className={`font-serif tracking-wide transition-all duration-500 ${isCenter
+                    ? 'text-lg sm:text-xl text-[#FAF5EC] translate-y-0'
+                    : 'text-sm sm:text-base text-[#E8DEC9]/80 translate-y-1'
+                    }`}
                 >
                   {look.label}
                 </p>
                 <div
-                  className={`mx-auto mt-1.5 h-px bg-[#C7A46B] transition-all duration-500 ${
-                    isCenter ? 'w-10 opacity-100' : 'w-0 opacity-0'
-                  }`}
+                  className={`mx-auto mt-1.5 h-px bg-[#C7A46B] transition-all duration-500 ${isCenter ? 'w-10 opacity-100' : 'w-0 opacity-0'
+                    }`}
                 />
               </div>
             </motion.button>
@@ -171,11 +166,10 @@ const SpotlightCarousel: React.FC<SpotlightCarouselProps> = ({
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`Show ${look.label}`}
-              className={`h-1 rounded-full transition-all duration-500 ${
-                isActive
-                  ? 'w-8 bg-[#C7A46B]'
-                  : 'w-2 bg-[#C7A46B]/30 hover:bg-[#C7A46B]/60'
-              }`}
+              className={`h-1 rounded-full transition-all duration-500 ${isActive
+                ? 'w-8 bg-[#C7A46B]'
+                : 'w-2 bg-[#C7A46B]/30 hover:bg-[#C7A46B]/60'
+                }`}
             />
           );
         })}
@@ -226,7 +220,7 @@ const TodaysMoodSection = () => {
             eyebrow="Tailored Perspectives"
             looks={menLooks}
             initialDelayMs={0}
-            intervalMs={3600}
+            intervalMs={3200}
             onNavigateShop={() => navigate('/shop')}
           />
           <SpotlightCarousel
@@ -234,7 +228,7 @@ const TodaysMoodSection = () => {
             eyebrow="Refined Statements"
             looks={womenLooks}
             initialDelayMs={1800}
-            intervalMs={3600}
+            intervalMs={3200}
             onNavigateShop={() => navigate('/shop')}
           />
         </div>
