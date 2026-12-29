@@ -76,8 +76,8 @@ const Header = () => {
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${isScrolled
-          ? 'bg-background/95 backdrop-blur-md border-border shadow-sm'
-          : 'bg-background border-border/80'
+        ? 'bg-background/95 backdrop-blur-md border-border shadow-sm'
+        : 'bg-background border-border/80'
         }`}
     >
       {/* Primary Compact Single Row */}
@@ -121,8 +121,8 @@ const Header = () => {
                     <Link
                       to={item.href}
                       className={`block px-3 py-2.5 rounded-md text-sm tracking-wide transition-colors ${isActiveNav(item.href)
-                          ? 'bg-accent text-foreground font-medium border-l-2 border-primary'
-                          : 'text-foreground/85 hover:bg-accent/60 hover:text-foreground'
+                        ? 'bg-accent text-foreground font-medium border-l-2 border-primary'
+                        : 'text-foreground/85 hover:bg-accent/60 hover:text-foreground'
                         }`}
                     >
                       {item.label}
@@ -193,30 +193,8 @@ const Header = () => {
           </Link>
         </div>
 
-        {/* Center: Compact Single-Row Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              className={`relative py-1 text-[12px] lg:text-[13px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${isActiveNav(item.href)
-                  ? 'text-primary font-medium'
-                  : 'text-foreground/80 hover:text-primary'
-                }`}
-            >
-              {item.label}
-              {isActiveNav(item.href) && (
-                <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-primary" />
-              )}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={() => navigate('/shop?filter=free-lens')}
-            className="text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-sm border border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-colors whitespace-nowrap"
-          >
-            Free Lens
-          </button>
+        {/* Center: Free Lens CTA (Eyewear categories live inside the hamburger menu) */}
+        <nav className="hidden md:flex items-center">
         </nav>
 
         {/* Right: Balanced Utility Icons */}
@@ -227,8 +205,8 @@ const Header = () => {
             size="icon"
             onClick={() => setIsSearchOpen((prev) => !prev)}
             className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0 transition-colors ${isSearchOpen
-                ? 'text-primary bg-accent/70'
-                : 'text-foreground hover:text-primary hover:bg-accent/60'
+              ? 'text-primary bg-accent/70'
+              : 'text-foreground hover:text-primary hover:bg-accent/60'
               }`}
             aria-label={isSearchOpen ? 'Close search' : 'Search products'}
             title="Search"
@@ -323,8 +301,8 @@ const Header = () => {
             key={item.href}
             to={item.href}
             className={`text-[11px] uppercase tracking-[0.13em] whitespace-nowrap transition-colors ${isActiveNav(item.href)
-                ? 'text-primary font-semibold'
-                : 'text-foreground/75 hover:text-primary'
+              ? 'text-primary font-semibold'
+              : 'text-foreground/75 hover:text-primary'
               }`}
           >
             {item.label}
@@ -407,7 +385,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </header >
   );
 };
 
